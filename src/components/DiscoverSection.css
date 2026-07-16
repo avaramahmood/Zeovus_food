@@ -1,0 +1,146 @@
+.discover {
+  position: relative;
+  min-height: 130vh;
+  min-height: 130svh;
+  overflow: hidden;
+  padding: clamp(6rem, 12vh, 10rem) clamp(1.5rem, 5vw, 5rem) clamp(3rem, 8vh, 6rem);
+  background: var(--color-olive); /* #6B8E3C */
+}
+
+/* ---- Globe: starts where the video circle used to sit (top-left arc),
+   glides to center as the section scrolls, overshooting to 100% bigger at
+   the midpoint before settling at 50% bigger (see DiscoverSection.jsx).
+   top/left/transform are driven by JS per-frame. */
+.discover__globe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: clamp(320px, 42vw, 640px);
+  height: clamp(320px, 42vw, 640px);
+  transform: translate(-38%, -42%) scale(1);
+  will-change: transform, top, left;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+/* Globe is the first thing to react once the section is visible, and
+   fastest of the three reveals — headlines follow after it. */
+.discover.is-visible .discover__globe {
+  opacity: 1;
+}
+
+/* ---- Headlines: letters slide up sequentially ---- */
+.discover__headline {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--color-cream); /* #E9D7BA */
+  text-shadow: 0 4px 30px rgba(20, 30, 12, 0.35);
+}
+
+.discover__headline--top-left {
+  position: absolute;
+  top: calc(clamp(6rem, 12vh, 10rem) + 23vh);
+  left: clamp(1.5rem, 5vw, 5rem);
+  padding-right: clamp(1rem, 5vw, 3.5rem);
+  text-align: left;
+}
+
+.discover__headline--bottom-right {
+  position: absolute;
+  right: clamp(1.5rem, 5vw, 5rem);
+  bottom: calc(clamp(3rem, 8vh, 6rem) - 5vh);
+  text-align: right;
+}
+
+.rl-line {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-bottom: 0.08em;
+  /* The italic slant leans the last letter of each line past its normal
+     glyph box, so overflow:hidden (needed for the vertical slide-mask)
+     clips it without this. */
+  padding-right: 0.15em;
+  font-size: clamp(2.2rem, 7vw, 6.5rem);
+}
+
+.rl-line--big {
+  font-size: clamp(3rem, 13vw, 12rem);
+}
+
+.rl-word {
+  display: inline-block;
+}
+
+.rl-word:not(:last-child) {
+  margin-right: 0.28em;
+}
+
+.rl-letter {
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 1.3s var(--ease-out);
+  transition-delay: calc(var(--li, 0) * 0.05s);
+  will-change: transform;
+}
+
+/* Discover text only reveals once the globe's grow/move animation has
+   finished (".globe-done", set from the scroll handler in
+   DiscoverSection.jsx) — not merely once the section is visible. */
+.discover.globe-done .rl-letter {
+  transform: translateY(0);
+}
+
+/* ---- "Produce": slides in from off-screen right, at the same instant as
+   the Discover letters (both gated on .globe-done). ---- */
+.discover__produce {
+  display: inline-block;
+  font-size: clamp(2rem, 10vw, 9rem);
+  transform: translateX(22vw);
+  opacity: 0;
+  transition: transform 1.2s var(--ease-out), opacity 1.2s var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.discover.globe-done .discover__produce {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .discover__headline--top-left,
+  .discover__headline--bottom-right {
+    position: static;
+    text-align: left;
+    margin-top: clamp(2rem, 8vh, 3.5rem);
+  }
+
+  .discover__globe {
+    position: relative;
+    top: auto;
+    right: auto;
+    z-index: auto;
+    width: min(280px, 70vw);
+    margin: 2rem auto 0;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-letter,
+  .discover__produce {
+    transform: none;
+    transition: none;
+  }
+
+  .discover__globe {
+    transition: none;
+  }
+}

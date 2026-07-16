@@ -1,0 +1,100 @@
+:root {
+  /* ---- Brand palette (client-specified) ---- */
+  --color-forest: #2a3c22;
+  --color-olive: #6b8e3c;
+  --color-moss: #677333;
+  --color-gold: #9f8d1f;
+  --color-sage: #b2bd77;
+  --color-terracotta: #c35531;
+  --color-orange: #ee6628;
+  --color-amber: #f69520;
+  --color-tan: #b68e6b;
+  --color-cream: #e9d7ba;
+
+  /* ---- Semantic tokens ---- */
+  --color-bg: #b2bd77;
+  --color-surface: #ffffff;
+  --color-surface-tint: var(--color-cream);
+  --color-text: #22301b;
+  --color-text-muted: #5b6650;
+  --color-text-on-dark: #f7f2e6;
+  --color-text-on-dark-muted: #cdd3ba;
+
+  /* Refined near-black + pale-cream pairing (from reference UI) */
+  --color-ink: #191a13;
+  --color-paper: #fdffde;
+
+  /* Warm-brown navbar palette (client-specified) */
+  --color-espresso: #1c1412;
+  --color-cocoa: #583824;
+  --color-mocha: #7f6042;
+  --color-linen: #e8e6db;
+
+  --color-primary: var(--color-forest);
+  --color-primary-dark: #1b2716;
+  --color-accent: var(--color-orange);
+  --color-accent-dark: var(--color-terracotta);
+  --color-accent-light: var(--color-amber);
+  --color-secondary: var(--color-olive);
+  --color-border: #e3dcc8;
+
+  --gradient-hero: linear-gradient(135deg, var(--color-forest) 0%, #34492a 55%, var(--color-moss) 100%);
+  --gradient-accent: linear-gradient(120deg, var(--color-orange) 0%, var(--color-amber) 100%);
+  --gradient-warm: linear-gradient(160deg, var(--color-cream) 0%, #f3e8d2 100%);
+
+  /* ---- Typography ---- */
+  --font-base: "Ubuntu", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Poppins", "Ubuntu", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-xs: clamp(0.78rem, 0.74rem + 0.2vw, 0.88rem);
+  --fs-sm: clamp(0.88rem, 0.84rem + 0.2vw, 1rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-md: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  --fs-lg: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  --fs-xl: clamp(1.9rem, 1.5rem + 2vw, 2.75rem);
+  --fs-2xl: clamp(2.4rem, 1.8rem + 3vw, 3.75rem);
+  --fs-3xl: clamp(3rem, 2.1rem + 4.5vw, 5.25rem);
+
+  /* ---- Radius scale: single base + derived steps ---- */
+  --radius: 1.5rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-pill: 999px;
+
+  /* ---- Spacing scale ---- */
+  --spacing: 0.25rem;
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: clamp(4rem, 3rem + 4vw, 8rem);
+  --space-3xl: clamp(5rem, 3rem + 8vw, 11rem);
+
+  --content-max: 1280px;
+  --content-pad: clamp(1.25rem, 4vw, 4rem);
+
+  --tracking-normal: 0em;
+
+  /* ---- Shadow scale: layered ambient + key light, tinted to brand forest ---- */
+  --shadow-x: 0px;
+  --shadow-y: 8px;
+  --shadow-blur: 16px;
+  --shadow-spread: -4px;
+  --shadow-color: 42, 60, 34;
+  --shadow-2xs: 0px 8px 16px -4px rgba(var(--shadow-color), 0.04);
+  --shadow-xs: 0px 8px 16px -4px rgba(var(--shadow-color), 0.04);
+  --shadow-sm: 0px 8px 16px -4px rgba(var(--shadow-color), 0.08), 0px 1px 2px -5px rgba(var(--shadow-color), 0.08);
+  --shadow-md: 0px 8px 16px -4px rgba(var(--shadow-color), 0.08), 0px 2px 4px -5px rgba(var(--shadow-color), 0.08);
+  --shadow-lg: 0px 8px 16px -4px rgba(var(--shadow-color), 0.08), 0px 4px 6px -5px rgba(var(--shadow-color), 0.08);
+  --shadow-xl: 0px 8px 16px -4px rgba(var(--shadow-color), 0.08), 0px 8px 10px -5px rgba(var(--shadow-color), 0.08);
+  --shadow-2xl: 0px 8px 16px -4px rgba(var(--shadow-color), 0.2);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 200ms;
+  --dur-med: 400ms;
+}

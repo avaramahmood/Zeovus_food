@@ -1,0 +1,179 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--color-ink);
+  --ease-bubbly: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --p: 0; /* scroll progress, published by JS */
+}
+
+/* ---- Full-screen video ---- */
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 1000ms var(--ease-out), transform 1900ms var(--ease-out);
+}
+
+.hero__canvas.is-loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 14, 6, 0.42) 0%, rgba(10, 14, 6, 0) 26%, rgba(10, 14, 6, 0.08) 52%, rgba(10, 14, 6, 0.82) 100%),
+    linear-gradient(88deg, rgba(10, 14, 6, 0.5) 0%, rgba(10, 14, 6, 0) 62%);
+}
+
+/* ---- Headline: three left-aligned lines (this IS the final state) ---- */
+.hero__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(2.25rem, 6vh, 5rem);
+  z-index: 2;
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 10vw, 9rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  color: var(--color-paper);
+  text-shadow: 0 6px 44px rgba(0, 0, 0, 0.32);
+}
+
+.hero__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero__word {
+  display: inline-block;
+}
+
+.hero__word-in {
+  display: inline-block;
+}
+
+.hero__word--fresh {
+  color: var(--color-sage);
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.hero__word--warm {
+  color: var(--color-amber);
+  margin-left: 0.18em;
+}
+
+/* ---- Scroll-linked spread ----
+   At p=0 the word is pushed right by --shift (its spawn position); at p=1 it
+   rests at -(--end): a small nudge left of the native layout. No JS measurement. */
+.hero__word--shift {
+  transform: translate3d(calc(var(--shift, 0px) * (1 - var(--p)) - var(--end, 0px)), 0, 0);
+  will-change: transform;
+}
+
+.hero__word--fresh.hero__word--shift {
+  --shift: clamp(2rem, 15vw, 13rem);
+  --end: 2px;
+}
+
+.hero__word--warm.hero__word--shift {
+  --shift: clamp(2.3rem, 38vw, 32rem);
+  --end: 7px;
+}
+
+/* ---- Entrance: bubbly pop-in (on the inner span so it never fights the
+       horizontal scroll transform on the outer) ---- */
+.is-pop {
+  opacity: 0;
+  animation: hero-pop 0.9s var(--ease-bubbly) both;
+  animation-delay: calc(var(--i, 0) * 0.14s + 0.35s);
+}
+
+@keyframes hero-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(0.45em) scale(0.62);
+    filter: blur(9px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  72% {
+    transform: translateY(-0.05em) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.is-pop-big {
+  opacity: 0;
+  animation: hero-pop-big 1s var(--ease-bubbly) both;
+  animation-delay: calc(var(--i, 0) * 0.14s + 0.35s);
+}
+
+@keyframes hero-pop-big {
+  0% {
+    opacity: 0;
+    transform: scale(0.28) rotate(-7deg);
+    filter: blur(12px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  78% {
+    transform: scale(1.09) rotate(1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+    filter: blur(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__title {
+    font-size: clamp(2rem, 12vw, 4rem);
+    line-height: 1;
+  }
+
+  .hero__word--fresh.hero__word--shift {
+    --shift: clamp(1rem, 9vw, 4rem);
+  }
+
+  .hero__word--warm.hero__word--shift {
+    --shift: clamp(2rem, 34vw, 12rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__canvas {
+    transform: none;
+  }
+
+  .is-pop,
+  .is-pop-big {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
+  }
+}
