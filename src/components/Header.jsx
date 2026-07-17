@@ -1,13 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './Header.css'
 
-const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Products', href: '#products' },
-  { label: 'Quality', href: '#quality' },
-  { label: 'Contact', href: '#contact' },
-]
+const NAV_LINKS = [{ label: 'Home', href: '#home' }]
 
 export default function Header() {
   const [hidden, setHidden] = useState(false)

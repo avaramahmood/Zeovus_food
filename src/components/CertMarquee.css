@@ -1,0 +1,233 @@
+.certs {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-cream);
+  padding-bottom: clamp(3rem, 8vh, 5rem);
+}
+
+/* ---- Dome: an oversized circle cropped by the section's top edge, so only
+   its lower arc shows. Drops in from above once the section is in view.
+   Deliberately smaller than the reference's — the marquee pills below carry
+   more of the visual weight, so the circle doesn't need to. ---- */
+.certs__dome {
+  position: relative;
+  z-index: 0;
+  width: min(54rem, 86vw);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  /* Pulls the circle up so its top is cropped away and it reads as an arch
+     rather than a floating ball. */
+  margin-top: clamp(-13rem, -15vw, -5rem);
+  border-radius: 50%;
+  background: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  /* Bottom padding lifts the copy off the base of the circle to where the
+     arc is still wide enough to hold a full line — and clear of the marquee,
+     which rides up over the bottom of the dome. */
+  padding: 0 clamp(2rem, 8%, 4rem) clamp(4.5rem, 9vw, 7rem);
+  transform: translateY(-115%);
+  transition: transform 1100ms var(--ease-out);
+}
+
+.certs.is-in .certs__dome {
+  transform: translateY(0);
+}
+
+.certs__dome-body {
+  margin: 0;
+  /* Sized so the block's widest line still clears the curve at the height it
+     sits: at the copy's lowest line the circle is ~36rem across, so a ~29rem
+     measure stays comfortably inside it. */
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(1.5rem, 3.9vw, 3.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-paper);
+  text-wrap: balance;
+}
+.specSpan {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(1.5rem, 3.9vw, 3.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #c35531;
+  text-wrap: balance;
+}
+
+/* ---- Marquee, overlapping the dome's bottom arc ---- */
+.certs__marquee {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  /* Rides up over the dome's bottom arc, the way the reference's row does. */
+  margin-top: clamp(-6rem, -7.5vw, -3rem);
+  padding-block: 0.75rem;
+}
+
+/* Fades the pills out into the background at both ends instead of letting
+   them clip hard against the viewport edge. */
+.certs__marquee::before,
+.certs__marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: clamp(2rem, 6vw, 5rem);
+  pointer-events: none;
+}
+
+.certs__marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--color-cream) 0%, transparent 100%);
+}
+
+.certs__marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--color-cream) 0%, transparent 100%);
+}
+
+.certs__track {
+  display: flex;
+  width: max-content;
+  /* Slides by exactly one copy's width (see COPIES in CertMarquee.jsx), so
+     the next copy lands precisely where the previous one started and the
+     loop has no visible seam. */
+  animation: certs-scroll 38s linear infinite;
+}
+
+.certs__marquee:hover .certs__track {
+  animation-play-state: paused;
+}
+
+@keyframes certs-scroll {
+  to {
+    transform: translateX(calc(-100% / var(--copies, 4)));
+  }
+}
+
+.certs__row {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 1.4vw, 1rem);
+  margin: 0;
+  padding: 0 clamp(0.6rem, 1.4vw, 1rem) 0 0;
+  list-style: none;
+}
+
+.certs__pill {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.15rem);
+  white-space: nowrap;
+  padding: clamp(0.5rem, 1vh, 0.7rem) clamp(1.75rem, 3vw, 2.75rem) clamp(0.5rem, 1vh, 0.7rem)
+    clamp(0.5rem, 1vh, 0.7rem);
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.certs__pill-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 5vw, 4rem);
+  height: clamp(3rem, 5vw, 4rem);
+  border-radius: 50%;
+  color: #fff;
+}
+
+.certs__pill-icon svg {
+  width: 55%;
+  height: 55%;
+}
+
+.certs__pill-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.9vw, 1.75rem);
+  letter-spacing: -0.01em;
+}
+
+/* ---- Message + CTA ---- */
+.certs__foot {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+  text-align: center;
+  padding-inline: clamp(1.25rem, 5vw, 2rem);
+}
+
+.certs__message {
+  margin: 0;
+  max-width: 46ch;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.certs__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: clamp(0.85rem, 2vh, 1.15rem) clamp(1.75rem, 4vw, 2.5rem);
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-base);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 250ms var(--ease-out), background 250ms var(--ease-out);
+}
+
+.certs__cta:hover {
+  transform: scale(1.04);
+  background: var(--color-forest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certs__dome {
+    transform: none;
+    transition: none;
+  }
+
+  .certs__track {
+    animation: none;
+    width: 100%;
+  }
+
+  .certs__row[aria-hidden='true'] {
+    display: none;
+  }
+
+  .certs__row {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 clamp(1.25rem, 5vw, 2rem);
+    row-gap: 0.75rem;
+  }
+
+  .certs__marquee::before,
+  .certs__marquee::after {
+    display: none;
+  }
+
+  .certs__cta:hover {
+    transform: none;
+  }
+}

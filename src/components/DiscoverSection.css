@@ -1,10 +1,14 @@
 .discover {
   position: relative;
-  min-height: 130vh;
-  min-height: 130svh;
+  height: 100vh;
+  height: 100svh;
   overflow: hidden;
   padding: clamp(6rem, 12vh, 10rem) clamp(1.5rem, 5vw, 5rem) clamp(3rem, 8vh, 6rem);
-  background: var(--color-olive); /* #6B8E3C */
+  /* Warm orange gradient built from the brand orange (#EE6628) and its shades:
+     a lighter orange spotlight at top-center falling to a deeper burnt orange
+     at the edges, giving the globe a warm glow to sit against. */
+  background:
+    radial-gradient(115% 80% at 50% 2%, #f4783a 0%, #ee6628 45%, #c94f18 100%);
 }
 
 /* ---- Globe: starts where the video circle used to sit (top-left arc),
@@ -41,12 +45,12 @@
   line-height: 1.02;
   letter-spacing: -0.02em;
   color: var(--color-cream); /* #E9D7BA */
-  text-shadow: 0 4px 30px rgba(20, 30, 12, 0.35);
+  text-shadow: 0 3px 24px rgba(90, 30, 6, 0.38);
 }
 
 .discover__headline--top-left {
   position: absolute;
-  top: calc(clamp(6rem, 12vh, 10rem) + 23vh);
+  top: calc(clamp(6rem, 12vh, 10rem) - 7vh);
   left: clamp(1.5rem, 5vw, 5rem);
   padding-right: clamp(1rem, 5vw, 3.5rem);
   text-align: left;
@@ -83,38 +87,47 @@
   margin-right: 0.28em;
 }
 
+/* Scroll-linked, not time-based: --text-p (0→1) is written straight from
+   scroll position in DiscoverSection.jsx, only once the globe has landed.
+   Each letter claims a slice of that single range via --li, so they still
+   cascade — but they track the user's scroll directly instead of firing on
+   a timer. */
 .rl-letter {
   display: inline-block;
-  transform: translateY(115%);
-  transition: transform 1.3s var(--ease-out);
-  transition-delay: calc(var(--li, 0) * 0.05s);
+  transform: translateY(calc(115% * (1 - clamp(0, (var(--text-p, 0) - var(--li, 0) * 0.02) / 0.18, 1))));
   will-change: transform;
 }
 
-/* Discover text only reveals once the globe's grow/move animation has
-   finished (".globe-done", set from the scroll handler in
-   DiscoverSection.jsx) — not merely once the section is visible. */
-.discover.globe-done .rl-letter {
-  transform: translateY(0);
-}
-
-/* ---- "Produce": slides in from off-screen right, at the same instant as
-   the Discover letters (both gated on .globe-done). ---- */
+/* ---- "Produce": slides in from off-screen right, claiming the tail end
+   (--text-p 0.65→1) of the same scroll range the headline letters use above
+   (which finish by ~0.6) — so scrolling further after the headline settles
+   is what brings "Produce" in, keeping the sequence globe → headline →
+   "Produce" without any of them overlapping.
+   It stays fully hidden regardless of --text-p until ".produce-visible" is
+   set (JS, once "Produce" itself has actually scrolled into view) — so it
+   can never play out off-screen, however slow SCROLL_RANGE_MULTIPLIER makes
+   the rest of the sequence. ---- */
 .discover__produce {
   display: inline-block;
-  font-size: clamp(2rem, 10vw, 9rem);
+  font-size: clamp(2.2rem, 7vw, 6.5rem);
   transform: translateX(22vw);
   opacity: 0;
-  transition: transform 1.2s var(--ease-out), opacity 1.2s var(--ease-out);
   will-change: transform, opacity;
 }
 
-.discover.globe-done .discover__produce {
-  transform: translateX(0);
-  opacity: 1;
+.discover.produce-visible .discover__produce {
+  --produce-p: clamp(0, (var(--text-p, 0) - 0.65) / 0.35, 1);
+  transform: translateX(calc(22vw * (1 - var(--produce-p))));
+  opacity: var(--produce-p);
 }
 
 @media (max-width: 720px) {
+  .discover {
+    /* The stacked mobile layout below runs taller than one screen — let it
+       flow normally instead of being clipped to the desktop's fixed 100vh. */
+    height: auto;
+  }
+
   .discover__headline--top-left,
   .discover__headline--bottom-right {
     position: static;
@@ -137,7 +150,7 @@
   .rl-letter,
   .discover__produce {
     transform: none;
-    transition: none;
+    opacity: 1;
   }
 
   .discover__globe {

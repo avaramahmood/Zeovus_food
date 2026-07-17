@@ -12,7 +12,7 @@
   --color-cream: #e9d7ba;
 
   /* ---- Semantic tokens ---- */
-  --color-bg: #b2bd77;
+  --color-bg: #0e150a; /* deep forest — matches the dark hero→discover→footer flow */
   --color-surface: #ffffff;
   --color-surface-tint: var(--color-cream);
   --color-text: #22301b;

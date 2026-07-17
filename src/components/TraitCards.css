@@ -1,0 +1,219 @@
+/* The whole section — heading + deck — is budgeted to fit in one screen:
+   .traits is a fixed-height (100vh) flex column, the heading block takes
+   only the space its content needs, and the deck (flex: 1 1 auto below)
+   fills whatever's left. No manual vh math to keep in sync. */
+.traits {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  background: var(--color-cream); /* #E9D7BA */
+  padding-block: clamp(2rem, 5vh, 3.5rem) clamp(1.5rem, 4vh, 3rem);
+  overflow: hidden;
+}
+
+.traits__head {
+  flex: 0 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+}
+
+.traits__heading {
+  max-width: 22ch;
+}
+
+/* ---- Deck: fixed-aspect stage the cards are absolutely positioned in,
+   so left/top percentages stay proportionally correct at any width. ---- */
+
+.traits__deck {
+  --cursor-x: 0;
+  --cursor-y: 0;
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  /* Height comes from the flex space left over after .traits__head (so the
+     deck always fits the remaining part of the 100vh section, untouched by
+     anything below); width is derived from that height via aspect-ratio,
+     capped so it never spills past the section's own width. Narrower than
+     before (was 1.4/1) so the now-bigger .trait-card boxes (33% wide,
+     1/1.5 aspect) still land fully inside the deck's fixed height. */
+  width: auto;
+  max-width: min(1300px, 100%);
+  margin-inline: auto;
+  aspect-ratio: 1.24 / 1;
+}
+
+/* Beat 1 — pile: every card starts at the deck's center, but jittered by a
+   small per-card offset + rotation (--stack-x/-y/-rot) so the stack reads
+   as a messily-shuffled deck, not a clean overlap. .is-in just fades this
+   pile in.
+   Beat 2 — deal: after a hold (timed in TraitCards.jsx), .is-dealt swaps
+   left/top/rotation to the fixed zigzag slot (--final-left/-top/-rot). Slots
+   are spaced slightly closer than the card width on purpose, so neighbours
+   overlap a little at the edges — the zigzag vertical offset keeps every
+   label/media readable despite the overlap.
+   Both beats fire on every card at once (no transition-delay stagger) — see
+   TraitCards.jsx for the --stack-rot / --final-rot angle values themselves. */
+.trait-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 35%;
+  aspect-ratio: 1 / 1.5;
+  z-index: calc(var(--i, 0) + 1);
+  opacity: 0;
+  transform: translate(-50%, -50%)
+    translate(var(--stack-x, 0px), var(--stack-y, 0px))
+    translate(calc(var(--cursor-x, 0) * var(--ox, 0) * 1px), calc(var(--cursor-y, 0) * var(--oy, 0) * 1px))
+    rotate(var(--stack-rot, 0deg)) scale(1);
+  transition: left 1100ms cubic-bezier(0.19, 1, 0.32, 1), top 1100ms cubic-bezier(0.19, 1, 0.32, 1),
+    transform 1100ms cubic-bezier(0.19, 1, 0.32, 1), opacity 500ms ease-out;
+}
+
+.traits__deck.is-in .trait-card {
+  opacity: 1;
+}
+
+.traits__deck.is-dealt .trait-card {
+  left: var(--final-left);
+  top: var(--final-top);
+  transform: translate(-50%, -50%)
+    translate(calc(var(--cursor-x, 0) * var(--ox, 0) * 1px), calc(var(--cursor-y, 0) * var(--oy, 0) * 1px))
+    rotate(var(--final-rot, 0deg)) scale(1);
+}
+
+.trait-card:hover {
+  z-index: 30;
+}
+
+/* Inner layer: the visible card box. Kept separate from the outer
+   position/rotate transform so the hover "lift" (scale only) never
+   fights the deal-out animation. */
+.trait-card__spin {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: clamp(0.95rem, 1.5vw, 1.5rem);
+  border-radius: 0.6rem;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--shadow-xl);
+  transition: transform 380ms var(--ease-out), box-shadow 300ms var(--ease-out);
+}
+
+.trait-card__spin:hover,
+.trait-card__spin:focus-visible {
+  transform: scale(1.06);
+  box-shadow: var(--shadow-2xl);
+}
+
+.trait-card__label {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* ---- Media placeholder ---- */
+
+/* Taller than before (was 1.3/1, landscape) so the media box itself eats
+   into the blank flex-grown space .trait-card__label (flex: 1) otherwise
+   leaves above it — tightens the visual gap between the label and the
+   image without touching the card's own fixed outer shape. */
+.trait-card__media {
+  position: relative;
+  aspect-ratio: 1.3 / 1.05;
+  width: 100%;
+  border-radius: 0.4rem;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.trait-card__media::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed color-mix(in srgb, var(--fg) 55%, transparent);
+  border-radius: 0.2rem;
+}
+
+.trait-card__media-tag {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.6rem;
+  font-family: var(--font-base);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--fg) 82%, transparent);
+}
+
+/* ---- Responsive: scroll-snap strip, upright cards, no absolute pile ---- */
+
+@media (max-width: 860px) {
+  .traits {
+    /* The scroll-snap strip below runs a single natural-height row, not the
+       desktop's flex-filled deck, so let the section size to its content
+       instead of being locked to 100vh. */
+    height: auto;
+  }
+
+  .traits__deck {
+    aspect-ratio: auto;
+    max-width: none;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1.25rem;
+    padding: 0.5rem clamp(1.25rem, 5vw, 2rem) 1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .trait-card,
+  .traits__deck.is-in .trait-card {
+    position: static;
+    width: min(64vw, 250px);
+    aspect-ratio: 1 / 1.5;
+    flex: none;
+    scroll-snap-align: center;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 550ms ease-out, transform 550ms ease-out;
+  }
+
+  .traits__deck.is-in .trait-card {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trait-card,
+  .traits__deck.is-in .trait-card,
+  .trait-card__spin,
+  .trait-card__spin:hover {
+    transform: none;
+    transition: none;
+    opacity: 1;
+  }
+
+  .trait-card {
+    left: var(--final-left);
+    top: var(--final-top);
+  }
+}

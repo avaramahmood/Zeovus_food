@@ -4,7 +4,7 @@
   height: 100%;
   aspect-ratio: 1 / 1;
   filter: drop-shadow(0 30px 55px rgba(20, 30, 12, 0.45));
-  animation: cg-float 7s ease-in-out infinite;
+  animation: cg-float 11s ease-in-out infinite;
 }
 
 .cartoon-globe canvas {

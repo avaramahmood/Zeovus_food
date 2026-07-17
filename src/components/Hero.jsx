@@ -1,24 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { useFrameSequence } from '../hooks/useFrameSequence'
-import Marquee from './Marquee'
 import './Hero.css'
 
 const HERO_FRAME_COUNT = 297
 const HERO_FRAME_FPS = 10
 const HERO_FRAME_PATH = '/Videos/hero-frames'
-
-const DELIVERABLES = [
-  '825+ Quality Parameters',
-  'HACCP Certified',
-  'ISO 22000',
-  '5 Continents Sourced',
-  '214+ Premium Products',
-  '100% Traceable',
-  'Organic Certified',
-  'ZQA Certified',
-  '50+ Retail Partners',
-  '15+ Countries Served',
-]
 
 export default function Hero() {
   const { canvasRef, isLoaded } = useFrameSequence({
@@ -64,36 +50,32 @@ export default function Hero() {
   }, [])
 
   return (
-    <>
-      <section id="home" className="hero" ref={heroRef}>
-        <canvas ref={canvasRef} className={`hero__canvas ${isLoaded ? 'is-loaded' : ''}`} />
-        <div className="hero__overlay" />
+    <section id="home" className="hero" ref={heroRef}>
+      <canvas ref={canvasRef} className={`hero__canvas ${isLoaded ? 'is-loaded' : ''}`} />
+      <div className="hero__overlay" />
 
-        <h1 className="hero__title">
-          <span className="hero__line">
-            <span className="hero__word is-pop" style={{ '--i': 0 }}>
-              Bringing
-            </span>
+      <h1 className="hero__title">
+        <span className="hero__line">
+          <span className="hero__word is-pop" style={{ '--i': 0 }}>
+            Bringing
           </span>
+        </span>
 
-          <span className="hero__line">
-            <span className="hero__word hero__word--shift hero__word--fresh" style={{ '--i': 1 }}>
-              <span className="hero__word-in is-pop">the&nbsp;world&rsquo;s&nbsp;finest</span>
-            </span>
+        <span className="hero__line">
+          <span className="hero__word hero__word--shift hero__word--fresh" style={{ '--i': 1 }}>
+            <span className="hero__word-in is-pop">the&nbsp;world&rsquo;s&nbsp;finest</span>
           </span>
+        </span>
 
-          <span className="hero__line">
-            <span className="hero__word is-pop" style={{ '--i': 2 }}>
-              into&nbsp;every
-            </span>{' '}
-            <span className="hero__word hero__word--shift hero__word--warm" style={{ '--i': 3 }}>
-              <span className="hero__word-in is-pop-big">home</span>
-            </span>
+        <span className="hero__line">
+          <span className="hero__word is-pop" style={{ '--i': 2 }}>
+            into&nbsp;every
+          </span>{' '}
+          <span className="hero__word hero__word--shift hero__word--warm" style={{ '--i': 3 }}>
+            <span className="hero__word-in is-pop-big">home</span>
           </span>
-        </h1>
-      </section>
-
-      <Marquee items={DELIVERABLES} />
-    </>
+        </span>
+      </h1>
+    </section>
   )
 }

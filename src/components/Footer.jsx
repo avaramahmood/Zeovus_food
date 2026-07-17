@@ -1,5 +1,29 @@
 import './Footer.css'
 
+// Mirrors PageLinks.jsx — the 5 cards there aren't separate pages, so all 5
+// point at that one section rather than dead per-card anchors.
+const COMPANY_LINKS = [
+  'Our Story',
+  'Innovation',
+  'Manufacturing & Capabilities',
+  'Partner With Us',
+  'Contact Us',
+]
+
+// Mirrors CategoryCarousel.jsx's 7 categories.
+const PRODUCT_LINKS = [
+  'Staples & Dry Groceries',
+  'Spices & Seasonings',
+  'Ready-to-Eat & Instant Foods',
+  'Condiments & Sauces',
+  'Beverages & Wellness Drinks',
+  'Healthy Snacking',
+  'Gifting & Festival Packs',
+]
+
+// Mirrors CertMarquee.jsx's 8 certifications.
+const CERTIFICATION_LINKS = ['FSSAI', 'HACCP', 'ISO 22000', 'BRCGS', 'Halal', 'Kosher', 'Organic', 'Vegan']
+
 const SOCIALS = [
   {
     name: 'Facebook',
@@ -35,33 +59,32 @@ export default function Footer() {
             India · Dubai · London
           </p>
           <a href="mailto:connect@zeovus.com">connect@zeovus.com</a>
-
-          <div className="site-footer__certs">
-            <img src="/images/zqa-seal-48.webp" alt="ZQA Certified seal" width="40" height="40" />
-            <span>HACCP</span>
-            <span>ISO 22000</span>
-            <span>Halal</span>
-            <span>Vegan</span>
-          </div>
         </div>
 
         <nav className="site-footer__col">
           <h4>Company</h4>
           <ul>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#about">Our Story</a></li>
-            <li><a href="#quality">Quality</a></li>
-            <li><a href="#contact">Contact</a></li>
+            {COMPANY_LINKS.map((label) => (
+              <li key={label}><a href="#explore">{label}</a></li>
+            ))}
           </ul>
         </nav>
 
         <nav className="site-footer__col">
           <h4>Products</h4>
           <ul>
-            <li><a href="#products">Flours</a></li>
-            <li><a href="#products">Pulses</a></li>
-            <li><a href="#products">Spices</a></li>
-            <li><a href="#products">Ready to Eat</a></li>
+            {PRODUCT_LINKS.map((label) => (
+              <li key={label}><a href="#products">{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav className="site-footer__col">
+          <h4>Certifications</h4>
+          <ul>
+            {CERTIFICATION_LINKS.map((label) => (
+              <li key={label}><a href="#certifications">{label}</a></li>
+            ))}
           </ul>
         </nav>
 

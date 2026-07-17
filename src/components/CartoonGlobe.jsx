@@ -3,8 +3,8 @@ import * as THREE from 'three'
 import { REGIONS } from '../data/sourcing'
 import './CartoonGlobe.css'
 
-// Keep in sync with src/styles/tokens.css — the globe is built only from
-// this brand palette (no colors outside this list are introduced).
+// Brand palette (kept in sync with src/styles/tokens.css). Brand hues still
+// drive the interactive data markers, tooltips and routes.
 const PALETTE = {
   forest: '#2A3C22',
   olive: '#6B8E3C',
@@ -17,6 +17,22 @@ const PALETTE = {
   tan: '#B68E6B',
   cream: '#E9D7BA',
 }
+
+// Realism-oriented terrain palette derived from the brand family: deep teal
+// water instead of a flat green ocean, green vegetation for most land, and
+// warm tan/gold for arid regions (Sahara, Australia). This is what makes the
+// globe read as a real planet rather than a rainbow-continent cartoon.
+const OCEAN_TOP = '#2b5763'
+const OCEAN_BOTTOM = '#123039'
+const LAND = {
+  base: '#5f7238', // Asia + islands (default vegetation)
+  namer: '#6f8a3f', // North America
+  samer: '#48632c', // South America (denser green)
+  africa: '#9a8a34', // Africa (savanna / desert warmth)
+  europe: '#6a7d3a', // Europe
+  aus: '#a5824f', // Australia (arid tan)
+}
+const ICE = '#dfe6d0'
 
 // Approximate lat/lon for each sourcing region in src/data/sourcing.js.
 // Snapped onto real land via nearestLand() below, so a rough guess is fine.
@@ -35,15 +51,6 @@ const TINT_COLORS = {
   sage: PALETTE.sage,
   amber: PALETTE.amber,
 }
-
-// Small decorative accent dots (not tied to sourcing data), snapped to land.
-const ACCENTS = [
-  [10, 20, PALETTE.terracotta], [-10, -55, PALETTE.orange],
-  [35, 105, PALETTE.amber], [50, -90, PALETTE.terracotta],
-  [-22, 137, PALETTE.orange], [15, 80, PALETTE.amber],
-  [45, 32, PALETTE.terracotta], [-5, 35, PALETTE.orange],
-  [8, -68, PALETTE.amber],
-]
 
 // Trade-route network between sourcing regions, echoing the dotted arcs on
 // the "Global Food Sourcing" reference map (West Africa -> Turkey ->
@@ -133,8 +140,10 @@ function hexToRgba(hex, alpha) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
-function drawIceCap(ctx, width, height, top, bandHeight, wobble) {
-  ctx.fillStyle = PALETTE.cream
+function drawIceCap(ctx, width, height, top, bandHeight, wobble, color = ICE) {
+  ctx.save()
+  ctx.globalAlpha = 0.9
+  ctx.fillStyle = color
   ctx.beginPath()
   if (top) {
     ctx.moveTo(0, 0)
@@ -153,6 +162,7 @@ function drawIceCap(ctx, width, height, top, bandHeight, wobble) {
   }
   ctx.closePath()
   ctx.fill()
+  ctx.restore()
 }
 
 // Turns the land bitmap into an alpha-only canvas (opaque = land) so it can
@@ -229,14 +239,16 @@ function buildGlobeTexture() {
   const ctx = canvas.getContext('2d')
 
   const oceanGrad = ctx.createLinearGradient(0, 0, 0, H)
-  oceanGrad.addColorStop(0, shade(PALETTE.forest, 1.15))
-  oceanGrad.addColorStop(1, shade(PALETTE.forest, 0.9))
+  oceanGrad.addColorStop(0, shade(OCEAN_TOP, 1.12))
+  oceanGrad.addColorStop(0.5, OCEAN_TOP)
+  oceanGrad.addColorStop(1, OCEAN_BOTTOM)
   ctx.fillStyle = oceanGrad
   ctx.fillRect(0, 0, W, H)
 
+  // Faint lighter-teal speckle for a subtle sense of water depth/movement.
   const stipple = mulberry32(7)
-  ctx.globalAlpha = 0.05
-  ctx.fillStyle = PALETTE.moss
+  ctx.globalAlpha = 0.045
+  ctx.fillStyle = shade(OCEAN_TOP, 1.4)
   for (let i = 0; i < 900; i++) {
     const x = stipple() * W
     const y = stipple() * H
@@ -260,13 +272,29 @@ function buildGlobeTexture() {
     lctx.fillRect(x0, y0, x1 - x0, y1 - y0)
   }
 
-  lctx.fillStyle = PALETTE.moss
+  lctx.fillStyle = LAND.base
   lctx.fillRect(0, 0, W, H) // Asia + remaining islands (default)
-  fillZone(PALETTE.sage, -170, -30, 8, 83) // North America
-  fillZone(PALETTE.olive, -90, -30, -60, 8) // South America
-  fillZone(PALETTE.gold, -20, 52, -36, 35) // Africa
-  fillZone(PALETTE.tan, -25, 60, 34, 75) // Europe
-  fillZone(PALETTE.tan, 105, 155, -45, -8) // Australia
+  fillZone(LAND.namer, -170, -30, 8, 83) // North America
+  fillZone(LAND.samer, -90, -30, -60, 8) // South America
+  fillZone(LAND.africa, -20, 52, -36, 35) // Africa
+  fillZone(LAND.europe, -25, 60, 34, 75) // Europe
+  fillZone(LAND.aus, 105, 155, -45, -8) // Australia
+
+  // Soft mottling for terrain variation (forest/highland patches). Painted
+  // across the whole plane, then clipped to land by the coastline mask below,
+  // so continents read as textured ground rather than flat color fields.
+  const mottle = mulberry32(21)
+  for (let i = 0; i < 1500; i++) {
+    const x = mottle() * W
+    const y = mottle() * H
+    const r = 2 + mottle() * 6
+    lctx.globalAlpha = 0.05 + mottle() * 0.04
+    lctx.fillStyle = mottle() > 0.5 ? '#3d5125' : '#83994f'
+    lctx.beginPath()
+    lctx.arc(x, y, r, 0, Math.PI * 2)
+    lctx.fill()
+  }
+  lctx.globalAlpha = 1
 
   const maskCanvas = buildAlphaMaskCanvas()
   const roundedMask = smoothMask(maskCanvas, W, H)
@@ -277,72 +305,55 @@ function buildGlobeTexture() {
 
   ctx.drawImage(landCanvas, 0, 0)
 
-  drawIceCap(ctx, W, H, true, 42, 12)
-  drawIceCap(ctx, W, H, false, 58, 15)
-
-  ACCENTS.forEach(([lat, lon, color]) => {
-    const [sLat, sLon] = nearestLand(lat, lon)
-    const [x, y] = project(sLat, sLon)
-    ctx.fillStyle = color
-    ctx.beginPath()
-    ctx.arc(x, y, 6.4, 0, Math.PI * 2)
-    ctx.fill()
-  })
+  drawIceCap(ctx, W, H, true, 30, 9)
+  drawIceCap(ctx, W, H, false, 40, 11)
 
   return canvas
 }
 
-function buildGradientMap() {
-  const stops = [90, 150, 210, 255]
-  const data = new Uint8Array(stops.length * 4)
-  stops.forEach((v, i) => {
-    data[i * 4] = v
-    data[i * 4 + 1] = v
-    data[i * 4 + 2] = v
-    data[i * 4 + 3] = 255
-  })
-  const tex = new THREE.DataTexture(data, stops.length, 1, THREE.RGBAFormat)
-  tex.minFilter = THREE.NearestFilter
-  tex.magFilter = THREE.NearestFilter
-  tex.needsUpdate = true
-  return tex
-}
-
+// Flat precision-dot marker (halo + ring + core + specular highlight) —
+// reads as a data point on an instrument, not a tourist-map balloon pin.
+// Replaces the earlier teardrop shape, which skewed the globe cartoon-ish.
 function buildPinTexture(hex) {
   const size = 128
   const canvas = document.createElement('canvas')
   canvas.width = size
-  canvas.height = Math.round(size * 1.25)
+  canvas.height = size
   const ctx = canvas.getContext('2d')
   const cx = size / 2
-  const topY = size * 0.42
-  const r = size * 0.32
+  const cy = size / 2
+  const r = size * 0.24
 
+  // Soft outer halo — a precise glow instead of a drop-shadow ellipse.
+  const halo = ctx.createRadialGradient(cx, cy, r * 0.5, cx, cy, r * 2.1)
+  halo.addColorStop(0, hexToRgba(hex, 0.32))
+  halo.addColorStop(1, hexToRgba(hex, 0))
+  ctx.fillStyle = halo
   ctx.beginPath()
-  ctx.ellipse(cx, canvas.height - 10, r * 0.55, r * 0.2, 0, 0, Math.PI * 2)
-  ctx.fillStyle = 'rgba(25, 26, 19, 0.28)'
+  ctx.arc(cx, cy, r * 2.1, 0, Math.PI * 2)
   ctx.fill()
 
-  const path = new Path2D()
-  path.moveTo(cx - r * 0.62, topY + r * 0.55)
-  path.lineTo(cx, topY + r * 1.9)
-  path.lineTo(cx + r * 0.62, topY + r * 0.55)
-  path.closePath()
-  path.arc(cx, topY, r, 0, Math.PI * 2)
-
+  // Core dot, thin outline.
+  ctx.beginPath()
+  ctx.arc(cx, cy, r, 0, Math.PI * 2)
   ctx.fillStyle = hex
-  ctx.fill(path)
-  ctx.lineWidth = size * 0.05
-  ctx.strokeStyle = shade(hex, 0.55)
-  ctx.stroke(path)
-
-  ctx.beginPath()
-  ctx.arc(cx, topY, r * 0.4, 0, Math.PI * 2)
-  ctx.fillStyle = PALETTE.cream
   ctx.fill()
-  ctx.lineWidth = size * 0.02
-  ctx.strokeStyle = shade(hex, 0.55)
+  ctx.lineWidth = size * 0.018
+  ctx.strokeStyle = shade(hex, 0.6)
   ctx.stroke()
+
+  // Thin inner ring — gives the dot a machined, instrument-like edge.
+  ctx.beginPath()
+  ctx.arc(cx, cy, r * 0.56, 0, Math.PI * 2)
+  ctx.lineWidth = size * 0.014
+  ctx.strokeStyle = hexToRgba(PALETTE.cream, 0.85)
+  ctx.stroke()
+
+  // Small specular highlight, offset — the only nod to dimensionality.
+  ctx.beginPath()
+  ctx.arc(cx - r * 0.32, cy - r * 0.32, r * 0.16, 0, Math.PI * 2)
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.75)'
+  ctx.fill()
 
   return canvas
 }
@@ -442,10 +453,18 @@ export default function CartoonGlobe() {
     scene.add(tiltGroup)
 
     const spinGroup = new THREE.Group()
+    // Camera sits on +Z looking at the origin, so the point facing it is
+    // whichever longitude satisfies (lon + 180) + rotation.y = 90 (see
+    // latLonToVector3). Solving for rotation.y at lon = 0 gives 90°; the
+    // globe should instead open facing Australia (~130°E, the fillZone
+    // 'aus' bounding box center below), so start spun to (270 - 130)°.
+    spinGroup.rotation.y = THREE.MathUtils.degToRad(160)
     tiltGroup.add(spinGroup)
 
-    const outlineGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.035, 48, 48)
-    const outlineMat = new THREE.MeshBasicMaterial({ color: PALETTE.forest, side: THREE.BackSide })
+    // Thin dark-teal backshell reads as a subtle antialiased edge rather than
+    // the previous chunky cartoon rim (was 1.035 forest green).
+    const outlineGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.012, 48, 48)
+    const outlineMat = new THREE.MeshBasicMaterial({ color: '#0d222a', side: THREE.BackSide })
     const outlineMesh = new THREE.Mesh(outlineGeo, outlineMat)
     spinGroup.add(outlineMesh)
 
@@ -454,17 +473,22 @@ export default function CartoonGlobe() {
     texture.colorSpace = THREE.SRGBColorSpace
     texture.anisotropy = renderer.capabilities.getMaxAnisotropy()
 
-    const gradientMap = buildGradientMap()
-
     const globeGeo = new THREE.SphereGeometry(GLOBE_RADIUS, 96, 96)
-    const globeMat = new THREE.MeshToonMaterial({ map: texture, gradientMap })
+    // Standard (PBR) material gives a smooth, natural day/night terminator
+    // instead of the hard cel-shaded bands of MeshToonMaterial — the main
+    // lever shifting the globe from "cartoon" toward "realistic".
+    const globeMat = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.95, metalness: 0 })
     const globeMesh = new THREE.Mesh(globeGeo, globeMat)
     spinGroup.add(globeMesh)
 
-    const keyLight = new THREE.DirectionalLight(0xfff2df, 1.15)
+    // Sun-like key light + soft sky/ground hemisphere fill for gentle,
+    // believable shading; a little ambient keeps the night side readable.
+    const keyLight = new THREE.DirectionalLight(0xfff3e0, 2.2)
     keyLight.position.set(3.2, 2.4, 5.5)
     scene.add(keyLight)
-    const ambient = new THREE.AmbientLight(0x3a4a2c, 0.85)
+    const hemiLight = new THREE.HemisphereLight(0xdce8f0, 0x1a2413, 0.85)
+    scene.add(hemiLight)
+    const ambient = new THREE.AmbientLight(0xffffff, 0.28)
     scene.add(ambient)
 
     const markerData = REGIONS.filter((r) => MARKER_COORDS[r.country]).map((region) => {
@@ -474,7 +498,7 @@ export default function CartoonGlobe() {
       return { region, lat, lon, color }
     })
 
-    const disposables = [outlineGeo, outlineMat, globeGeo, globeMat, texture, gradientMap]
+    const disposables = [outlineGeo, outlineMat, globeGeo, globeMat, texture]
 
     const markerObjects = markerData.map((m) => {
       const pos = latLonToVector3(m.lat, m.lon, GLOBE_RADIUS * 1.015)
@@ -484,14 +508,14 @@ export default function CartoonGlobe() {
       const ringMat = new THREE.SpriteMaterial({ map: ringTex, transparent: true, depthWrite: false, depthTest: false })
       const ring = new THREE.Sprite(ringMat)
       ring.position.copy(pos)
-      ring.scale.set(0.85, 0.85, 1)
+      ring.scale.set(0.52, 0.52, 1)
       spinGroup.add(ring)
 
       const pinTex = new THREE.CanvasTexture(buildPinTexture(m.color))
       const pinMat = new THREE.SpriteMaterial({ map: pinTex, transparent: true, depthWrite: false, depthTest: false })
       const pin = new THREE.Sprite(pinMat)
-      pin.position.copy(pos).addScaledVector(normal, 0.16)
-      pin.scale.set(0.5, 0.62, 1)
+      pin.position.copy(pos).addScaledVector(normal, 0.03)
+      pin.scale.set(0.34, 0.34, 1)
       pin.userData = { region: m.region, visible: true }
       spinGroup.add(pin)
 
@@ -637,7 +661,7 @@ export default function CartoonGlobe() {
           velY *= 0.94
           velX *= 0.94
         } else if (!reduceMotion) {
-          spinGroup.rotation.y += dt * 0.16
+          spinGroup.rotation.y += dt * 0.09
         }
       }
 
@@ -652,7 +676,7 @@ export default function CartoonGlobe() {
         pin.material.opacity = visible
         const pulse = (Math.sin(t * 2 + normal.x * 10) + 1) / 2
         ring.material.opacity = visible * 0.6 * (1 - pulse)
-        ring.scale.setScalar(0.6 + pulse * 0.55)
+        ring.scale.setScalar(0.36 + pulse * 0.34)
         pin.userData.visible = visible > 0.5
       })
 

@@ -1,0 +1,300 @@
+.carousel {
+  position: relative;
+  /* One viewport-height of scroll per category, scrubbed continuously —
+     there's no timer, scrolling IS the transport. */
+  height: calc(100vh * var(--count, 1));
+  /* Backstop only — every slide has another slide behind it, and the last one
+     never lifts (so never rounds), meaning this shouldn't be visible in
+     practice. Cream matches the TraitCards section above. */
+  background: var(--color-cream);
+
+  /* How each slide's scroll unit is divided: held in place, then travelling
+     up and away. Must sum to 1. */
+  --hold: 0.5;
+  --travel-span: 0.5;
+
+  /* The bottom corner radius a slide reaches once it's lifting away. */
+  --slide-radius: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.carousel__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---- Slides: each is a full-viewport layer holding BOTH its background
+   and its own copy of the pill. Every slide sits stacked at the SAME spot
+   (translateY 0), ordered by descending z-index — so there is always a real,
+   fully-laid-out slide sitting directly behind the current one. Nothing is
+   parked off-screen waiting its turn.
+
+   --p (from CategoryCarousel.jsx) only drives --travel: a slide holds at 0
+   for the first --hold of its unit, then travels up to -100% over the rest,
+   uncovering the slide behind it. Slides not yet reached clamp to 0 (parked
+   in place, behind); spent ones clamp to 1 (parked off-screen, above).
+
+   That's what makes the rounded bottom edge work: it's overflow:hidden, so
+   the corner curve — and the whole sweeping bottom edge — reveals the actual
+   next slide underneath, including its identically-placed pill. The outgoing
+   and incoming pill are split by exactly the slide's real rounded edge,
+   because it IS the slide's real rounded edge. No wipe math anywhere.
+
+   No transition here on purpose: this tracks scroll 1:1 rather than easing
+   toward a target. ---- */
+.carousel__slide {
+  --local: calc(var(--p, 0) - var(--i, 0));
+  --travel: clamp(0, calc((var(--local) - var(--hold)) / var(--travel-span)), 1);
+  /* Corners are square while the slide is at rest and only round out once it
+     starts lifting — at rest the bottom edge is the viewport edge, where a
+     curve would just expose the slide behind for no reason. Ramps in over the
+     first quarter of the travel so the card reads as rounded almost as soon
+     as it moves, rather than easing in across the whole journey. */
+  --radius-t: clamp(0, calc(var(--travel) * 4), 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* Bottom only: a slide's top edge always meets the viewport top (or is
+     covered by the slide above), so only the bottom is ever seen as an edge. */
+  border-radius: 0 0 calc(var(--radius-t) * var(--slide-radius))
+    calc(var(--radius-t) * var(--slide-radius));
+  z-index: calc(var(--count, 1) - var(--i, 0));
+  transform: translateY(calc(var(--travel) * -100%));
+  will-change: transform;
+}
+
+.carousel__slide-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  /* Ken Burns tied to scroll, not a timer: sits at 1 while the slide waits
+     behind the stack, then zooms to 1.06 across its own hold + travel. */
+  transform: scale(calc(1 + 0.06 * clamp(0, var(--local), 1)));
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--photo) 92%, white) 0%,
+    color-mix(in srgb, var(--photo) 45%, black) 100%
+  );
+}
+
+.carousel__slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(0deg, rgba(10, 8, 6, 0.55) 0%, rgba(10, 8, 6, 0) 45%);
+}
+
+.carousel__slide-tag {
+  font-family: var(--font-base);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--color-cream) 75%, transparent);
+}
+
+/* ---- Pill: identical geometry on every slide (that's what makes the
+   handover seamless), differing only in palette and copy. It counter-
+   translates against its parent slide's --travel so it stays visually pinned
+   in the viewport for the whole section while the slide travels up across
+   it. 100vh, not 100%: the slide's -100% is of its own 100vh height, whereas
+   a % here would resolve against the pill's own height. ---- */
+.carousel__pill {
+  position: absolute;
+  z-index: 2;
+  left: clamp(1.25rem, 4vw, 2.5rem);
+  bottom: clamp(1.5rem, 6vh, 3rem);
+  width: min(48vw, 42rem);
+  min-width: 22rem;
+  height: 240px;
+  max-height: 28vh;
+  border-radius: 80px;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+  padding: 0 clamp(1.5rem, 3vw, 2.5rem) 0 1rem;
+  box-shadow: var(--shadow-2xl);
+  transform: translateY(calc(var(--travel, 0) * 100vh));
+  will-change: transform;
+}
+
+/* Theme A (light) / Theme B (dark) — both hand-picked per category in
+   CategoryCarousel.jsx and passed down as custom properties, so the toggle
+   is a straight swap between two curated palettes. */
+.carousel--theme-light .carousel__pill {
+  background: var(--light-bg);
+  color: var(--light-fg);
+}
+
+.carousel--theme-dark .carousel__pill {
+  background: var(--dark-bg);
+  color: var(--dark-fg);
+}
+
+/* Sized for a real product packshot (~72% of the pill's height) rather than
+   a token thumbnail — the PNG is the hero of the card. */
+.carousel__pill-thumb {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(6.5rem, 12vw, 11rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.carousel__pill-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+.carousel__pill-thumb-tag {
+  font-family: var(--font-base);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  opacity: 0.55;
+}
+
+.carousel__pill-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.carousel__pill-title {
+  margin: 0 0 0.25em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(1.4rem, 3vw, 2.3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.carousel__pill-tagline {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  font-weight: 400;
+  opacity: 0.92;
+  line-height: 1.35;
+}
+
+.carousel__pill-arrow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2.8rem, 4.6vw, 3.6rem);
+  height: clamp(2.8rem, 4.6vw, 3.6rem);
+  border-radius: 50%;
+  border: 2px solid currentColor;
+}
+
+.carousel__pill-arrow svg {
+  width: 45%;
+  height: 45%;
+}
+
+/* ---- Global UI: sits outside every slide and above the whole stack, so it
+   never travels or gets clipped. ---- */
+.carousel__ui {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--count, 1) + 10);
+  pointer-events: none;
+}
+
+.carousel__theme-toggle {
+  position: absolute;
+  top: clamp(1.25rem, 4vh, 2.5rem);
+  right: clamp(1.25rem, 4vw, 2.5rem);
+  pointer-events: auto;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: rgba(10, 8, 6, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.carousel__theme-toggle button {
+  border: none;
+  background: transparent;
+  color: color-mix(in srgb, var(--color-cream) 80%, transparent);
+  font-family: var(--font-base);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.carousel__theme-toggle button.is-active {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* ---- Mobile / reduced-motion: JS never publishes --p in these cases, so
+   drop the pin entirely and let the slides be a plain stacked list — each
+   category still shows its own photo and its own pill, just statically. ---- */
+@media (max-width: 860px), (prefers-reduced-motion: reduce) {
+  .carousel {
+    height: auto;
+  }
+
+  .carousel__stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .carousel__slide {
+    position: relative;
+    inset: auto;
+    height: 70vh;
+    transform: none;
+  }
+
+  .carousel__slide-media {
+    transform: none;
+  }
+
+  .carousel__pill {
+    transform: none;
+    width: calc(100% - 2.5rem);
+    min-width: 0;
+    height: auto;
+    max-height: none;
+    min-height: 9rem;
+    border-radius: 2.75rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  /* Sticky zero-height strip so the toggle stays reachable while scrolling
+     the list, without taking part in the column's flow. */
+  .carousel__ui {
+    position: sticky;
+    inset: auto;
+    order: -1;
+    height: 0;
+    top: clamp(0.75rem, 2vh, 1.25rem);
+  }
+
+  .carousel__theme-toggle {
+    top: 0;
+  }
+}

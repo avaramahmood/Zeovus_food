@@ -1,0 +1,255 @@
+.pages {
+  position: relative;
+  /* Scroll room for the cards to flow in one by one, then settle. */
+  height: 260vh;
+  background: var(--color-ink);
+}
+
+.pages__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* ---- Background video (canvas-rendered frame sequence, same as Hero) ---- */
+.pages__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+
+.pages__video.is-loaded {
+  opacity: 1;
+}
+
+/* Darkens the footage enough for cream type to hold up over any frame. */
+.pages__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 14, 6, 0.78) 0%,
+    rgba(10, 14, 6, 0.5) 45%,
+    rgba(10, 14, 6, 0.85) 100%
+  );
+}
+
+/* ---- Layout: eyebrow above a row of tall portrait cards ---- */
+.pages__inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vh, 1.5rem);
+  width: min(96rem, 94vw);
+  margin-inline: auto;
+}
+
+.pages__eyebrow {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-cream) 70%, transparent);
+}
+
+.pages__row {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(0.5rem, 1.2vw, 1rem);
+  height: 80vh;
+  height: 80svh;
+  /* Leaves room for the eyebrow above without pushing the row off a short
+     viewport — 80vh is the target, not a hard floor. */
+  max-height: calc(100% - 3rem);
+}
+
+/* Each card derives its own 0→1 progress from --p (published by
+   PageLinks.jsx) against its own --i, so they flow down in sequence rather
+   than together. No transition on opacity/transform: they track scroll 1:1.
+   The hover transition below only touches border-color, so the two never
+   fight. */
+.pages__card {
+  --cp: clamp(0, calc(var(--p, 0) - var(--i, 0)), 1);
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: clamp(1rem, 1.6vw, 1.75rem);
+  overflow: hidden;
+  border: 3px solid color-mix(in srgb, var(--color-cream) 42%, transparent);
+  color: var(--color-cream);
+  cursor: pointer;
+  opacity: var(--cp);
+  transform: translateY(calc((1 - var(--cp)) * -4rem));
+  transition: border-color 300ms var(--ease-out);
+}
+
+.pages__card:hover {
+  border-color: color-mix(in srgb, var(--color-cream) 80%, transparent);
+}
+
+/* ---- Background image placeholder ---- */
+.pages__card-media {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  padding: clamp(0.75rem, 1.2vw, 1.15rem);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--photo) 88%, white) 0%,
+    color-mix(in srgb, var(--photo) 40%, black) 100%
+  );
+  transform: scale(1);
+  transition: transform 600ms var(--ease-out);
+}
+
+.pages__card:hover .pages__card-media {
+  transform: scale(1.06);
+}
+
+.pages__card-media::before {
+  content: '';
+  position: absolute;
+  inset: clamp(0.5rem, 0.8vw, 0.85rem);
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 0.6rem;
+}
+
+/* Keeps the label legible over the bottom of any image. */
+.pages__card-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(8, 10, 5, 0.85) 0%, rgba(8, 10, 5, 0) 55%);
+}
+
+.pages__card-tag {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-base);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---- Label block, pinned to the bottom of the tall card ---- */
+.pages__card-body {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.4rem, 0.9vh, 0.7rem);
+  padding: clamp(1rem, 1.6vw, 1.6rem);
+}
+
+.pages__card-index {
+  font-family: var(--font-base);
+  font-size: clamp(0.65rem, 0.85vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--color-cream) 60%, transparent);
+}
+
+.pages__card-label {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.pages__card-arrow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2.6rem, 3.6vw, 3.4rem);
+  height: clamp(2.6rem, 3.6vw, 3.4rem);
+  margin-top: clamp(0.25rem, 0.7vh, 0.55rem);
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  transition: transform 250ms var(--ease-out);
+}
+
+.pages__card:hover .pages__card-arrow {
+  transform: translateX(4px);
+}
+
+.pages__card-arrow svg {
+  width: 48%;
+  height: 48%;
+}
+
+/* ---- Mobile: five portrait cards side by side is unreadable on a phone —
+   fall back to a horizontal scroll-snap strip, same pattern as TraitCards.
+   The pin stays, so the video still sits behind it. ---- */
+@media (max-width: 860px) {
+  .pages__inner {
+    width: 100%;
+  }
+
+  .pages__eyebrow {
+    padding-inline: clamp(1.25rem, 5vw, 2rem);
+  }
+
+  .pages__row {
+    height: 70vh;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-inline: clamp(1.25rem, 5vw, 2rem);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pages__card {
+    flex: 0 0 auto;
+    width: min(68vw, 17rem);
+    scroll-snap-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pages {
+    height: auto;
+  }
+
+  .pages__stage {
+    position: static;
+    height: auto;
+  }
+
+  .pages__inner {
+    padding-block: clamp(4rem, 12vh, 7rem);
+  }
+
+  .pages__card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .pages__card-media,
+  .pages__card:hover .pages__card-media,
+  .pages__video {
+    transform: none;
+    transition: none;
+  }
+}
