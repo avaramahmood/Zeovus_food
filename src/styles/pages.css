@@ -1,0 +1,782 @@
+/* ---- Shared primitives for the interior pages (Our Story, Innovation,
+   Manufacturing, Partner, Contact, Products). Built entirely from tokens.css
+   and the .reveal utility already defined in global.css — no new colors. ---- */
+
+/* ---- Page hero: kicker + headline + optional subhead/CTA, dark gradient,
+   sized to match .hero/.discover (100svh) so Header's existing solid-on-
+   scroll threshold (window.innerHeight - 90) keeps working untouched. ---- */
+.page-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(6rem, 14vh, 10rem) clamp(1.5rem, 5vw, 5rem) clamp(3rem, 8vh, 6rem);
+  overflow: hidden;
+}
+
+.page-hero--story {
+  background: radial-gradient(120% 85% at 20% 0%, #34492a 0%, var(--color-forest) 55%, #16210f 100%);
+}
+
+.page-hero--innovation {
+  background: radial-gradient(115% 80% at 50% 2%, #f4783a 0%, var(--color-orange) 45%, var(--color-terracotta) 100%);
+}
+
+.page-hero--manufacturing {
+  background: radial-gradient(120% 85% at 80% 0%, var(--color-mocha) 0%, var(--color-cocoa) 55%, var(--color-espresso) 100%);
+}
+
+.page-hero--partner {
+  background: radial-gradient(120% 85% at 20% 0%, var(--color-amber) 0%, var(--color-gold) 55%, #4a3f06 100%);
+}
+
+.page-hero--contact {
+  background: radial-gradient(120% 85% at 50% 0%, #34492a 0%, var(--color-forest) 60%, var(--color-primary-dark) 100%);
+}
+
+.page-hero--products {
+  background: radial-gradient(120% 85% at 80% 0%, var(--color-sage) 0%, var(--color-tan) 55%, #6b4a2a 100%);
+}
+
+.page-hero__eyebrow {
+  display: inline-flex;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  opacity: 0.85;
+  margin-bottom: var(--space-sm);
+}
+
+.page-hero__title {
+  max-width: 20ch;
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--color-cream);
+  text-shadow: 0 3px 24px rgba(20, 14, 8, 0.35);
+}
+
+.page-hero__sub {
+  max-width: 52ch;
+  margin-top: var(--space-md);
+  font-size: var(--fs-md);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-text-on-dark-muted);
+}
+
+.page-hero__cta {
+  margin-top: var(--space-lg);
+}
+
+/* ---- Generic page section rhythm ---- */
+.page-section {
+  padding-block: var(--space-2xl);
+  background: var(--color-surface);
+}
+
+.page-section--tint {
+  background: var(--gradient-warm);
+}
+
+.page-section__head {
+  max-width: 68ch;
+  margin-bottom: var(--space-xl);
+}
+
+.page-section__head p + h2,
+.page-section__head h2 + p {
+  margin-top: var(--space-xs);
+}
+
+.page-section__body {
+  max-width: 72ch;
+  font-size: var(--fs-md);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.page-section__body + .page-section__body {
+  margin-top: var(--space-sm);
+}
+
+/* ---- Journey block (Our Story): copy + image placeholder side by side ---- */
+.journey-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.journey-grid .page-section__body {
+  max-width: none;
+}
+
+.journey-grid__media {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .journey-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-grid__media {
+    order: -1;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ---- Small consolidated Vision/Mission paragraph (left, top-aligned) +
+   smushed-then-spread Values stack (right, hugging the viewport edge —
+   this section deliberately isn't wrapped in .container, unlike the rest
+   of the page). ---- */
+.vision-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 30rem) 1fr;
+  align-items: start;
+  gap: var(--space-xl);
+  overflow: hidden;
+}
+
+.vision-grid__text {
+  padding-left: var(--content-pad);
+}
+
+.vision-grid__label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+}
+
+.vision-grid__heading {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.vision-grid__body {
+  margin-top: 0.75em;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.values-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: var(--content-pad);
+}
+
+/* Horizontal, unrotated stack — no tilt, no scale. Cards overlap heavily at
+   rest (smushed), then settle into a lighter overlap once in view that
+   still leaves each card's own content readable, never full separation.
+   Later cards paint over the bottom of earlier ones for free, via normal
+   DOM paint order (no z-index needed).
+   Each card itself: a padded grid, image inset at roughly 40% width (not
+   bled to the card's own edge), content column filling the rest — simple,
+   uniform padding all round, image gets its own smaller corner radius.
+   Wide and comparatively short (not square) — matches the reference's
+   proportions — and hugs the right edge rather than stretching to fill
+   the whole column. */
+.value-card {
+  display: grid;
+  grid-template-columns: 50% minmax(0, 1fr);
+  gap: var(--space-sm);
+  width: min(38vw, 640px);
+  height: 19vh;
+  min-height: 150px;
+  padding: var(--space-sm);
+  border-radius: var(--radius-xl);
+  background: var(--bg);
+  color: var(--fg);
+  opacity: 1;
+  margin-top: -13vh;
+  transition: margin-top 700ms var(--ease-out), transform 300ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.value-card:hover {
+  transform: translateY(-6%);
+}
+
+.value-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: rgb(0 0 0 / 0.12);
+  color: inherit;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+  padding: var(--space-sm);
+  opacity: 0.8;
+}
+
+.value-card__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+}
+
+.value-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: var(--space-sm);
+}
+
+/* Inverted chip: the card's own text color as the pill's background, and
+   the card's own background as the pill's text — reads as a deliberate
+   accent regardless of which brand color the card is wearing. */
+.value-card__badge {
+  display: inline-flex;
+  padding: 0.35em 0.9em;
+  border-radius: var(--radius-pill);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.value-card:first-child {
+  margin-top: 0;
+}
+
+.values-stack.is-spread .value-card {
+  margin-top: -5vh;
+}
+
+.values-stack.is-spread .value-card:first-child {
+  margin-top: 0;
+}
+
+/* Radical, oversized titles — the dominant element in each card. */
+.value-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.75rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.value-card__body {
+  margin-top: 0.5em;
+  max-width: 26ch;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+@media (max-width: 860px) {
+  .vision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .values-stack {
+    align-items: stretch;
+    padding-left: var(--content-pad);
+    padding-right: var(--content-pad);
+  }
+
+  /* 38vw is too narrow to stay readable once the left text column drops
+     out — let cards take the full available width instead. */
+  .value-card,
+  .value-card:last-child {
+    width: 100%;
+    height: 22vh;
+    min-height: 170px;
+    border-radius: var(--radius-xl);
+  }
+}
+
+/* Below this, a 50/50 media+text row gets too cramped for the oversized
+   title — stack image above content instead. */
+@media (max-width: 560px) {
+  .value-card,
+  .value-card:last-child {
+    grid-template-columns: 1fr;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+
+  .value-card__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .value-card__content {
+    padding: 0 var(--space-sm) var(--space-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .value-card {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---- Info card grid: Vision/Mission/Values, partnership options,
+   Why Zeovus, Innovation feature cards. ---- */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-md);
+}
+
+.info-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.info-card__eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+}
+
+.info-card__title {
+  margin-top: 0.5em;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-primary);
+}
+
+.info-card__body {
+  margin-top: 0.6em;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.info-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 9rem;
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-tint);
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-align: center;
+  padding: var(--space-xs);
+}
+
+/* ---- Stat card (Innovation page): a big hero number per product ---- */
+.info-card__stat {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  color: var(--color-accent-dark);
+}
+
+.info-card__stat-num {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.info-card__stat-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.info-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-top: var(--space-xs);
+}
+
+.info-card__tag {
+  padding: 0.3em 0.75em;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-tint);
+  color: var(--color-primary);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+/* ---- Certifications wall ---- */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+.cert-chip {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.cert-chip__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.cert-chip__name {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.cert-chip__meaning {
+  margin-top: 0.2em;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* ---- Process accordion (Manufacturing page) ---- */
+.accordion-group {
+  margin-top: var(--space-lg);
+}
+
+.accordion-group:first-child {
+  margin-top: 0;
+}
+
+.accordion-group__label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+  margin-bottom: var(--space-xs);
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.accordion-item__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-sm) 0;
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.accordion-item__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.accordion-item.is-open .accordion-item__icon {
+  transform: rotate(45deg);
+}
+
+.accordion-item__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-med) var(--ease-out);
+}
+
+.accordion-item.is-open .accordion-item__panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion-item__panel-inner {
+  overflow: hidden;
+}
+
+.accordion-item__panel p {
+  padding-bottom: var(--space-sm);
+  max-width: 62ch;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* ---- Step row (Partner "How it works") ---- */
+.step-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  counter-reset: step;
+}
+
+.step {
+  flex: 1 1 160px;
+  position: relative;
+  padding-top: var(--space-lg);
+}
+
+.step::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.step__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  line-height: 1.4;
+}
+
+/* ---- Enquiry form (Partner page) ---- */
+.enquiry-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+  max-width: 52rem;
+}
+
+.enquiry-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+
+.enquiry-form__field--full {
+  grid-column: 1 / -1;
+}
+
+.enquiry-form__field label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.enquiry-form__field input,
+.enquiry-form__field select,
+.enquiry-form__field textarea {
+  padding: 0.85em 1em;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-family: var(--font-base);
+  font-size: var(--fs-sm);
+  color: var(--color-text);
+}
+
+.enquiry-form__field input:focus,
+.enquiry-form__field select:focus,
+.enquiry-form__field textarea:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.enquiry-form__field textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.enquiry-form__submit {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.enquiry-form__success {
+  max-width: 52rem;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-tint);
+  color: var(--color-primary);
+}
+
+.enquiry-form__success h3 {
+  font-size: var(--fs-lg);
+}
+
+.enquiry-form__success p {
+  margin-top: 0.5em;
+  color: var(--color-text-muted);
+}
+
+/* ---- Commitment / callout band (Our Story) ---- */
+.callout-band {
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  background: var(--gradient-hero);
+  color: var(--color-text-on-dark);
+}
+
+.callout-band__title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  max-width: 44ch;
+}
+
+.callout-band__body {
+  margin-top: var(--space-sm);
+  max-width: 60ch;
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--color-text-on-dark-muted);
+}
+
+/* ---- Products grid ---- */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-md);
+}
+
+.product-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.product-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 10rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-align: center;
+  padding: var(--space-sm);
+}
+
+.product-card__body {
+  padding: var(--space-md);
+}
+
+.product-card__name {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.product-card__tagline {
+  margin-top: 0.4em;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* ---- Contact address card ---- */
+.address-card {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.address-card__title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.address-card__line {
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.address-card__line a {
+  color: var(--color-accent-dark);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .page-hero {
+    min-height: auto;
+    padding-top: clamp(7rem, 18vh, 9rem);
+    padding-bottom: var(--space-2xl);
+  }
+
+  .step-row {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-card,
+  .product-card {
+    transition: none;
+  }
+
+  .accordion-item__panel,
+  .accordion-item__icon {
+    transition: none;
+  }
+}

@@ -1,0 +1,71 @@
+/* ---- Custom cursor: two concentric circle outlines (amber outer, tan
+   inner — nested + centered via flex, so they're perfectly concentric with
+   no extra positioning math) around a small solid cream dot. Clean strokes
+   only — no blur, no glow, no fill on the rings — matching the reference
+   exactly. The dot never reads the mouse directly — it only eases toward
+   the ring's already-exact position, one rAF step at a time (see
+   CustomCursor.jsx), so it trails a smooth, fixed distance behind rather
+   than drifting independently. The separate "shadow" glow on cards/buttons
+   (see the .spotlight background painted in CustomCursor.jsx) is what
+   stands in for the reference's solid color blob. Text-editable elements
+   keep the native cursor (I-beam) since hiding it there is a real
+   usability loss. ---- */
+html.cursor-fx-enabled *:not(input):not(textarea):not([contenteditable]) {
+  cursor: none !important;
+}
+
+.custom-cursor__dot,
+.custom-cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out), width 240ms var(--ease-out), height 240ms var(--ease-out);
+  will-change: transform;
+}
+
+.custom-cursor__ring {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 3px solid var(--color-amber);
+}
+
+.custom-cursor__ring-inner {
+  display: block;
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  border: 3px solid var(--color-tan);
+}
+
+.custom-cursor__ring.is-hover {
+  width: 100px;
+  height: 100px;
+}
+
+.custom-cursor__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgb(var(--cursor-rgb, 233 215 186));
+  transition: opacity 200ms var(--ease-out), width 240ms var(--ease-out), height 240ms var(--ease-out),
+    background 220ms var(--ease-out);
+}
+
+.custom-cursor__dot.is-hover {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .custom-cursor__dot,
+  .custom-cursor__ring {
+    display: none;
+  }
+}

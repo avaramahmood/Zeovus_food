@@ -1,0 +1,51 @@
+// Ordered by global demand, strongest category first (per brief).
+export const INNOVATION_PRODUCTS = [
+  {
+    key: 'chickpea-soybean-spaghetti',
+    name: 'Chickpea & Soybean Spaghetti / Fettuccine',
+    hook: 'Same 7-minute cook. Three times the protein, in one of the fastest-growing pasta categories on the planet.',
+    stat: '42g',
+    statLabel: 'protein / 100g',
+    tags: ['Gluten-free'],
+  },
+  {
+    key: 'green-dal-edamame-spaghetti',
+    name: 'Green Dal & Edamame Spaghetti',
+    hook: 'The highest-protein noodle in our range, built in the same legume-pasta format buyers are stocking more of every year.',
+    stat: '51g',
+    statLabel: 'protein / 100g',
+    tags: [],
+  },
+  {
+    key: 'high-protein-pasta',
+    name: 'High-Protein Pasta (seed-based)',
+    hook: 'Pasta built from seeds, not refined flour — for the low-carb, clean-label shelf.',
+    stat: '31g',
+    statLabel: 'protein / 100g',
+    tags: ['Gluten-free'],
+  },
+  {
+    key: 'protein-whole-wheat-flour',
+    name: 'Protein Whole Wheat Flour',
+    hook: 'A wheat flour re-engineered for muscle, not just meals.',
+    stat: '32g',
+    statLabel: 'protein / 100g',
+    tags: [],
+  },
+  {
+    key: 'protein-flour-concentrate',
+    name: 'Protein Flour Concentrate',
+    hook: 'One scoop, any flour, no change in taste.',
+    stat: '54g',
+    statLabel: 'protein / 100g',
+    tags: [],
+  },
+  {
+    key: 'instant-smoothies',
+    name: 'Instant Smoothies',
+    hook: 'Just add milk/yogurt. No blender, no compromise.',
+    stat: 'Long',
+    statLabel: 'shelf-life',
+    tags: [],
+  },
+]

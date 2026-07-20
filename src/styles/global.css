@@ -162,6 +162,16 @@ button {
   color: var(--color-text-on-dark);
 }
 
+.btn--tan {
+  background: var(--color-cream);
+  color: var(--color-text);
+  border-radius: var(--radius-pill);
+}
+
+.btn--tan:hover {
+  background: var(--color-tan);
+}
+
 .btn--sm {
   padding: 0.7em 1.5em;
   font-size: var(--fs-xs);

@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import './Header.css'
 
-const NAV_LINKS = [{ label: 'Home', href: '#home' }]
+const NAV_LINKS = [
+  { label: 'Home', to: '/' },
+  { label: 'Our Story', to: '/our-story' },
+  { label: 'Innovation', to: '/innovation' },
+  { label: 'Manufacturing', to: '/manufacturing' },
+  { label: 'Partner With Us', to: '/partner' },
+  { label: 'Products', to: '/products' },
+]
 
 export default function Header() {
   const [hidden, setHidden] = useState(false)
@@ -44,28 +52,32 @@ export default function Header() {
       className={`site-header ${isHidden ? 'is-hidden' : ''} ${solid ? 'is-solid' : ''}`}
     >
       <div className="site-header__bar">
-        <a href="#home" className="site-header__brand" onClick={() => setOpen(false)}>
+        <Link to="/" className="site-header__brand" onClick={() => setOpen(false)}>
           <img src="/images/zeovus_food_brand_logo-100.webp" alt="Zeovus Food" />
-        </a>
+        </Link>
 
         <nav className="site-header__nav">
           <ul>
             {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className="pill-btn pill-btn--nav">
+              <li key={link.to}>
+                <NavLink
+                  to={link.to}
+                  end={link.to === '/'}
+                  className={({ isActive }) => `pill-btn pill-btn--nav ${isActive ? 'is-active' : ''}`}
+                >
                   <span className="pill-btn__label">{link.label}</span>
                   <span className="pill-btn__circle" aria-hidden="true" />
-                </a>
+                </NavLink>
               </li>
             ))}
           </ul>
         </nav>
 
         <div className="site-header__actions">
-          <a href="#contact" className="pill-btn">
+          <Link to="/contact" className="pill-btn">
             <span className="pill-btn__label">Get in Touch</span>
             <span className="pill-btn__circle" aria-hidden="true" />
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -84,10 +96,10 @@ export default function Header() {
       <div className={`site-header__drawer ${open ? 'is-open' : ''}`}>
         <ul>
           {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} onClick={() => setOpen(false)}>
+            <li key={link.to}>
+              <Link to={link.to} onClick={() => setOpen(false)}>
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

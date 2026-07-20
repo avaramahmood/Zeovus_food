@@ -7,8 +7,7 @@
   /* Warm orange gradient built from the brand orange (#EE6628) and its shades:
      a lighter orange spotlight at top-center falling to a deeper burnt orange
      at the edges, giving the globe a warm glow to sit against. */
-  background:
-    radial-gradient(115% 80% at 50% 2%, #f4783a 0%, #ee6628 45%, #c94f18 100%);
+  background: #B2BD77;
 }
 
 /* ---- Globe: starts where the video circle used to sit (top-left arc),

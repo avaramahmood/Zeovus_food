@@ -1,13 +1,12 @@
+import { Link } from 'react-router-dom'
 import './Footer.css'
 
-// Mirrors PageLinks.jsx — the 5 cards there aren't separate pages, so all 5
-// point at that one section rather than dead per-card anchors.
 const COMPANY_LINKS = [
-  'Our Story',
-  'Innovation',
-  'Manufacturing & Capabilities',
-  'Partner With Us',
-  'Contact Us',
+  { label: 'Our Story', to: '/our-story' },
+  { label: 'Innovation', to: '/innovation' },
+  { label: 'Manufacturing & Capabilities', to: '/manufacturing' },
+  { label: 'Partner With Us', to: '/partner' },
+  { label: 'Contact Us', to: '/contact' },
 ]
 
 // Mirrors CategoryCarousel.jsx's 7 categories.
@@ -64,8 +63,8 @@ export default function Footer() {
         <nav className="site-footer__col">
           <h4>Company</h4>
           <ul>
-            {COMPANY_LINKS.map((label) => (
-              <li key={label}><a href="#explore">{label}</a></li>
+            {COMPANY_LINKS.map((link) => (
+              <li key={link.to}><Link to={link.to}>{link.label}</Link></li>
             ))}
           </ul>
         </nav>
@@ -74,7 +73,7 @@ export default function Footer() {
           <h4>Products</h4>
           <ul>
             {PRODUCT_LINKS.map((label) => (
-              <li key={label}><a href="#products">{label}</a></li>
+              <li key={label}><Link to="/products">{label}</Link></li>
             ))}
           </ul>
         </nav>
@@ -83,7 +82,7 @@ export default function Footer() {
           <h4>Certifications</h4>
           <ul>
             {CERTIFICATION_LINKS.map((label) => (
-              <li key={label}><a href="#certifications">{label}</a></li>
+              <li key={label}><Link to="/manufacturing">{label}</Link></li>
             ))}
           </ul>
         </nav>
@@ -91,8 +90,8 @@ export default function Footer() {
         <nav className="site-footer__col">
           <h4>Group</h4>
           <ul>
-            <li><a href="#home">Zeovus Group</a></li>
-            <li><a href="#home">Amma Foods</a></li>
+            <li><Link to="/">Zeovus Group</Link></li>
+            <li><Link to="/">Amma Foods</Link></li>
           </ul>
         </nav>
 

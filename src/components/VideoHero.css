@@ -45,21 +45,23 @@
   z-index: 2;
 
   /* Single sources of truth so the spread math below can react to both. */
-  --fs: clamp(2.3rem, 9vw, 9rem);
+  --fs: clamp(2rem, 7vw, 6.5rem);
   --pad: clamp(1rem, 5vw, 4.5rem);
 
   /* Intrinsic width of each shifting line as a multiple of --fs (measured from
-     the rendered font, +~1.5% safety). Because line width scales with font size,
-     CSS can predict where each line ends at any viewport — no JS measurement. */
-  --finest-line: calc(8.6 * var(--fs)); /* "the world's finest" (italic) */
-  --home-line: calc(8.2 * var(--fs));   /* "into every home" */
+     the rendered font, +~1.5% safety), supplied per-instance via --line2-width/
+     --line3-width (see VideoHero.jsx props) since it depends on that
+     instance's own copy. Because line width scales with font size, CSS can
+     predict where each line ends at any viewport — no JS measurement. */
+  --line2-line: calc(var(--line2-width, 8.6) * var(--fs));
+  --line3-line: calc(var(--line3-width, 8.2) * var(--fs));
 
   /* Spawn distance = the empty gap between where the line rests and the right
      edge (minus a 1.5rem breathing margin). It shrinks continuously as the
      viewport narrows, so the word is never pushed off-screen; the cap keeps the
      original dramatic fly-in on wide screens where there is room to spare. */
-  --finest-shift: clamp(0px, calc(100vw - var(--pad) - var(--finest-line) - 1.5rem), 13rem);
-  --home-shift: clamp(0px, calc(100vw - var(--pad) - var(--home-line) - 1.5rem), 32rem);
+  --line2-shift: clamp(0px, calc(100vw - var(--pad) - var(--line2-line) - 1.5rem), 13rem);
+  --line3-shift: clamp(0px, calc(100vw - var(--pad) - var(--line3-line) - 1.5rem), 32rem);
 
   padding-inline: var(--pad);
   font-family: var(--font-display);
@@ -111,15 +113,15 @@
 }
 
 .hero__word--fresh.hero__word--shift {
-  --shift: var(--finest-shift);
+  --shift: var(--line2-shift);
   --end: 2px;
 }
 
 .hero__word--warm.hero__word--shift {
-  --shift: var(--home-shift);
-  /* No pull-in: the literal space between "every" and "home" in the markup
-     already reads as one space's distance at rest — anything more here would
-     just add extra gap on top of it. */
+  --shift: var(--line3-shift);
+  /* No pull-in: the literal space between the lead words and the shift word
+     in the markup already reads as one space's distance at rest — anything
+     more here would just add extra gap on top of it. */
   --end: 0px;
 }
 
@@ -177,10 +179,10 @@
   }
 }
 
-/* The horizontal spread now self-adjusts at every width (see --finest-shift /
-   --home-shift), so no per-breakpoint shift overrides are needed. These queries
-   only trim the type and padding on the narrowest phones so the longest line
-   ("the world's finest") keeps a comfortable margin. */
+/* The horizontal spread now self-adjusts at every width (see --line2-width /
+   --line3-width), so no per-breakpoint shift overrides are needed. These
+   queries only trim the type and padding on the narrowest phones so the
+   longest line keeps a comfortable margin. */
 @media (max-width: 640px) {
   .hero__title {
     line-height: 1;
@@ -189,7 +191,7 @@
 
 @media (max-width: 360px) {
   .hero__title {
-    --fs: clamp(1.9rem, 9vw, 9rem);
+    --fs: clamp(1.7rem, 7vw, 6.5rem);
     --pad: clamp(0.85rem, 4vw, 4.5rem);
   }
 }

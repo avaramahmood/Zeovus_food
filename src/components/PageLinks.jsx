@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { useFrameSequence } from '../hooks/useFrameSequence'
 import './PageLinks.css'
 
@@ -15,11 +16,11 @@ const FRAME_PATH = '/Videos/hero-frames'
 // photography lands — one tone per card, drawn from the brand palette so the
 // row reads as a set rather than five unrelated blocks.
 const PAGES = [
-  { key: 'story', label: 'Our Story', photo: '#2a3c22' },
-  { key: 'innovation', label: 'Innovation', photo: '#c4400d' },
-  { key: 'manufacturing', label: 'Manufacturing & Capabilities', photo: '#4a4f35' },
-  { key: 'partner', label: 'Partner With Us', photo: '#7d6a0f' },
-  { key: 'contact', label: 'Contact Us', photo: '#8f2d13' },
+  { key: 'story', label: 'Our Story', photo: '#2a3c22', to: '/our-story' },
+  { key: 'innovation', label: 'Innovation', photo: '#c4400d', to: '/innovation' },
+  { key: 'manufacturing', label: 'Manufacturing & Capabilities', photo: '#4a4f35', to: '/manufacturing' },
+  { key: 'partner', label: 'Partner With Us', photo: '#7d6a0f', to: '/partner' },
+  { key: 'contact', label: 'Contact Us', photo: '#8f2d13', to: '/contact' },
 ]
 
 const COUNT = PAGES.length
@@ -84,7 +85,12 @@ export default function PageLinks() {
 
           <div className="pages__row">
             {PAGES.map((page, i) => (
-              <div className="pages__card" key={page.key} style={{ '--i': i, '--photo': page.photo }}>
+              <Link
+                to={page.to}
+                className="pages__card"
+                key={page.key}
+                style={{ '--i': i, '--photo': page.photo }}
+              >
                 <div
                   className="pages__card-media"
                   role="img"
@@ -102,7 +108,7 @@ export default function PageLinks() {
                     </svg>
                   </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
