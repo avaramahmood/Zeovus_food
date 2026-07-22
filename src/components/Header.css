@@ -39,7 +39,7 @@
 }
 
 .site-header__brand img {
-  height: 30px;
+  height: 42px;
   width: auto;
   filter: brightness(0) invert(1);
   transition: filter 320ms var(--ease-out);
@@ -79,19 +79,21 @@
   border-radius: var(--radius-pill);
   border: 1px solid rgba(233, 215, 186, 0.45);
   background: var(--color-espresso);
-  color: var(--color-cream);
+  color: var(--color-paper);
   font-family: var(--font-display);
   font-size: var(--fs-sm);
   font-weight: 600;
   letter-spacing: 0.01em;
   overflow: hidden;
   isolation: isolate;
-  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out);
 }
 
 .pill-btn:hover {
   transform: translateY(-1px);
-  border-color: rgba(233, 215, 186, 0.9);
+  border-color: rgba(253, 255, 222, 0.9);
+  box-shadow: var(--glow-hover);
 }
 
 .pill-btn__label {
@@ -108,7 +110,7 @@
   width: 135%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--color-cream);
+  background: var(--color-paper);
   transform: translate(-50%, -50%) scale(0);
   transition: transform 520ms var(--ease-out);
 }
@@ -135,7 +137,7 @@
 }
 
 .pill-btn--nav .pill-btn__circle {
-  background: var(--color-cream);
+  background: var(--color-paper);
 }
 
 /* Current-page indicator: same filled-circle state hover already produces,

@@ -105,39 +105,54 @@
   margin-top: var(--space-sm);
 }
 
-/* ---- Journey block (Our Story): copy + image placeholder side by side ---- */
-.journey-grid {
+/* ---- Journey block (Our Story): copy on the left half, image bleeding to
+   fill the entire right half of the viewport — no container, no gap, no
+   radius, flush to the screen edge. The text column carries the vertical
+   rhythm (its own padding); the media stretches to match that height. ---- */
+.journey-split {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: var(--space-xl);
-  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  background: var(--color-surface);
 }
 
-.journey-grid .page-section__body {
-  max-width: none;
+.journey-split__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-2xl) clamp(2rem, 4vw, 4rem) var(--space-2xl) var(--content-pad);
 }
 
-.journey-grid__media {
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-tint);
+.journey-split__body {
+  font-size: var(--fs-md);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.journey-split__media {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-sm);
-  text-align: center;
+  background: var(--color-surface-tint);
   color: var(--color-text-muted);
   font-size: var(--fs-xs);
   font-weight: 600;
+  text-align: center;
 }
 
 @media (max-width: 860px) {
-  .journey-grid {
+  .journey-split {
     grid-template-columns: 1fr;
   }
 
-  .journey-grid__media {
+  .journey-split__text {
+    padding: var(--space-xl) var(--content-pad);
+  }
+
+  .journey-split__media {
     order: -1;
+    min-height: 0;
     aspect-ratio: 16 / 10;
   }
 }
@@ -148,10 +163,9 @@
    of the page). ---- */
 .vision-grid {
   display: grid;
-  grid-template-columns: minmax(0, 30rem) 1fr;
-  align-items: start;
+  grid-template-columns: 1fr minmax(0, 48rem);
+  align-items: center;
   gap: var(--space-xl);
-  overflow: hidden;
 }
 
 .vision-grid__text {
@@ -176,6 +190,7 @@
 
 .vision-grid__body {
   margin-top: 0.75em;
+  max-width: 44ch;
   font-size: var(--fs-sm);
   line-height: 1.6;
   color: var(--color-text-muted);
@@ -184,40 +199,44 @@
 .values-stack {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
   padding-right: var(--content-pad);
 }
 
-/* Horizontal, unrotated stack — no tilt, no scale. Cards overlap heavily at
-   rest (smushed), then settle into a lighter overlap once in view that
-   still leaves each card's own content readable, never full separation.
-   Later cards paint over the bottom of earlier ones for free, via normal
-   DOM paint order (no z-index needed).
-   Each card itself: a padded grid, image inset at roughly 40% width (not
-   bled to the card's own edge), content column filling the rest — simple,
-   uniform padding all round, image gets its own smaller corner radius.
-   Wide and comparatively short (not square) — matches the reference's
-   proportions — and hugs the right edge rather than stretching to fill
-   the whole column. */
+/* Vertical, unrotated stack of full-width cards — no tilt, no scale. Cards
+   overlap heavily at rest (piled), then settle into a light, fixed overlap
+   once in view (just enough to tuck each card's rounded top under the one
+   below, never covering its content). Later cards paint over the bottom of
+   earlier ones for free via normal DOM paint order (no z-index needed); the
+   drop shadow makes the layering read as depth.
+   Each card: a padded 2-column grid — image inset left (50%, its own
+   smaller corner radius), oversized brand name filling the rest, vertically
+   centered — uniform padding all round. All sizing is rem/%-based so the
+   proportions hold at every viewport (the old vh heights did not). */
 .value-card {
+  position: relative;
   display: grid;
-  grid-template-columns: 50% minmax(0, 1fr);
-  gap: var(--space-sm);
-  width: min(38vw, 640px);
-  height: 19vh;
-  min-height: 150px;
+  grid-template-columns: 50% 1fr;
+  align-items: stretch;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 19rem;
   padding: var(--space-sm);
-  border-radius: var(--radius-xl);
+  border-radius: 28px;
   background: var(--bg);
   color: var(--fg);
-  opacity: 1;
-  margin-top: -13vh;
-  transition: margin-top 700ms var(--ease-out), transform 300ms var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 90ms);
+  box-shadow: 0 22px 45px -28px rgba(28, 20, 18, 0.55);
+  margin-top: -7rem;
+  transition: margin-top 700ms var(--ease-out) calc(var(--i, 0) * 90ms),
+    transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
 }
 
+/* On hover the card jumps to the top of the stacking order and lifts
+   forward — a positive z-index beats the natural DOM paint order that
+   otherwise keeps later cards on top. */
 .value-card:hover {
-  transform: translateY(-6%);
+  z-index: 10;
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 34px 60px -30px rgba(28, 20, 18, 0.6);
 }
 
 .value-card__media {
@@ -225,23 +244,23 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-radius: var(--radius-md);
-  background: rgb(0 0 0 / 0.12);
+  border-radius: 18px;
+  background: rgb(0 0 0 / 0.1);
   color: inherit;
   font-size: 0.65rem;
   font-weight: 600;
   text-align: center;
   line-height: 1.3;
   padding: var(--space-sm);
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .value-card__content {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   min-width: 0;
-  padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+  padding-right: var(--space-sm);
 }
 
 .value-card__badges {
@@ -270,7 +289,7 @@
 }
 
 .values-stack.is-spread .value-card {
-  margin-top: -5vh;
+  margin-top: -2.5rem;
 }
 
 .values-stack.is-spread .value-card:first-child {
@@ -280,18 +299,18 @@
 /* Radical, oversized titles — the dominant element in each card. */
 .value-card__title {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4vw, 3.75rem);
+  font-size: clamp(2.4rem, 4.5vw, 4rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 0.92;
   letter-spacing: -0.03em;
 }
 
 .value-card__body {
-  margin-top: 0.5em;
-  max-width: 26ch;
+  margin-top: 0.55em;
+  max-width: 30ch;
   font-size: var(--fs-sm);
-  line-height: 1.5;
-  opacity: 0.85;
+  line-height: 1.45;
+  opacity: 0.8;
 }
 
 @media (max-width: 860px) {
@@ -300,30 +319,20 @@
   }
 
   .values-stack {
-    align-items: stretch;
     padding-left: var(--content-pad);
     padding-right: var(--content-pad);
   }
 
-  /* 38vw is too narrow to stay readable once the left text column drops
-     out — let cards take the full available width instead. */
-  .value-card,
-  .value-card:last-child {
-    width: 100%;
-    height: 22vh;
-    min-height: 170px;
-    border-radius: var(--radius-xl);
+  .value-card {
+    min-height: 10rem;
   }
 }
 
 /* Below this, a 50/50 media+text row gets too cramped for the oversized
    title — stack image above content instead. */
 @media (max-width: 560px) {
-  .value-card,
-  .value-card:last-child {
+  .value-card {
     grid-template-columns: 1fr;
-    width: 100%;
-    height: auto;
     min-height: 0;
   }
 
@@ -332,6 +341,7 @@
   }
 
   .value-card__content {
+    justify-content: flex-start;
     padding: 0 var(--space-sm) var(--space-sm);
   }
 }
@@ -363,7 +373,7 @@
 
 .info-card:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-md), var(--glow-hover);
 }
 
 .info-card__eyebrow {
@@ -441,146 +451,22 @@
   font-weight: 600;
 }
 
-/* ---- Certifications wall ---- */
-.cert-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--space-md);
+/* ---- Process gallery section (Manufacturing page) — a single warm-brown
+   canvas behind the scattered flip-card gallery; heading colors overridden
+   for the dark background since .eyebrow/.section-heading default to
+   on-light. ---- */
+.process-section {
+  padding-block: var(--space-2xl);
+  padding-inline: clamp(0.75rem, 2vw, 1.75rem);
+  background: var(--color-cocoa);
 }
 
-.cert-chip {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: flex-start;
-  padding: var(--space-md);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+.process-section__eyebrow {
+  color: var(--color-tan);
 }
 
-.cert-chip__icon {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  color: #fff;
-}
-
-.cert-chip__name {
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
-.cert-chip__meaning {
-  margin-top: 0.2em;
-  font-size: var(--fs-sm);
-  color: var(--color-text-muted);
-  line-height: 1.5;
-}
-
-/* ---- Process accordion (Manufacturing page) ---- */
-.accordion-group {
-  margin-top: var(--space-lg);
-}
-
-.accordion-group:first-child {
-  margin-top: 0;
-}
-
-.accordion-group__label {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent-dark);
-  margin-bottom: var(--space-xs);
-}
-
-.accordion-item {
-  border-bottom: 1px solid var(--color-border);
-}
-
-.accordion-item__trigger {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  width: 100%;
-  padding: var(--space-sm) 0;
-  background: none;
-  border: none;
-  text-align: left;
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-weight: 600;
-  color: var(--color-primary);
-}
-
-.accordion-item__icon {
-  flex-shrink: 0;
-  display: inline-flex;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-.accordion-item.is-open .accordion-item__icon {
-  transform: rotate(45deg);
-}
-
-.accordion-item__panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--dur-med) var(--ease-out);
-}
-
-.accordion-item.is-open .accordion-item__panel {
-  grid-template-rows: 1fr;
-}
-
-.accordion-item__panel-inner {
-  overflow: hidden;
-}
-
-.accordion-item__panel p {
-  padding-bottom: var(--space-sm);
-  max-width: 62ch;
-  font-size: var(--fs-sm);
-  line-height: 1.6;
-  color: var(--color-text-muted);
-}
-
-/* ---- Step row (Partner "How it works") ---- */
-.step-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-md);
-  counter-reset: step;
-}
-
-.step {
-  flex: 1 1 160px;
-  position: relative;
-  padding-top: var(--space-lg);
-}
-
-.step::before {
-  counter-increment: step;
-  content: counter(step, decimal-leading-zero);
-  display: block;
-  margin-bottom: var(--space-2xs);
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: 800;
-  color: var(--color-accent);
-}
-
-.step__label {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--color-primary);
-  line-height: 1.4;
+.process-section__heading {
+  color: var(--color-text-on-dark);
 }
 
 /* ---- Enquiry form (Partner page) ---- */
@@ -655,26 +541,307 @@
   color: var(--color-text-muted);
 }
 
-/* ---- Commitment / callout band (Our Story) ---- */
-.callout-band {
-  border-radius: var(--radius-xl);
-  padding: var(--space-xl);
-  background: var(--gradient-hero);
-  color: var(--color-text-on-dark);
+/* ---- Commitment pull-quote (Our Story) — oversized centered statement with
+   key phrases in a muted olive highlight, closed by an attribution pill. ---- */
+.callout-quote {
+  margin: 0 auto;
+  max-width: 60rem;
+  text-align: center;
 }
 
-.callout-band__title {
-  font-size: var(--fs-lg);
+.callout-quote__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1rem + 3.4vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+  text-wrap: balance;
+}
+
+.callout-quote__mark {
+  color: var(--color-moss);
+  opacity: 0.65;
+}
+
+.callout-quote__hl {
+  color: var(--color-moss);
+}
+
+/* Row wrapper for pages that close with more than one author-style pill
+   (Manufacturing) — the pill itself (.callout-quote__author) is unchanged,
+   this just lets two sit side by side instead of the usual single one.
+   nowrap + shrinkable pills keeps them side by side down to phone widths;
+   only below 420px (two pills truly can't fit) do they stack. */
+.callout-quote__actions {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: var(--space-lg);
+}
+
+.callout-quote__actions .callout-quote__author {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.callout-quote__actions .callout-quote__name {
+  font-size: clamp(0.95rem, 0.7rem + 1vw, 1.5rem);
+  white-space: normal;
+}
+
+.callout-quote__actions .callout-quote__avatar {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.callout-quote__actions .callout-quote__avatar svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+@media (max-width: 420px) {
+  .callout-quote__actions {
+    flex-wrap: wrap;
+  }
+
+  .callout-quote__actions .callout-quote__author {
+    flex: 1 1 100%;
+  }
+}
+
+.callout-quote__author {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: var(--space-lg);
+  padding: 0.5rem 1.6rem 0.5rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: rgba(103, 115, 51, 0.14);
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.callout-quote__author:hover {
+  transform: translateY(-2px);
+  background: rgba(103, 115, 51, 0.22);
+}
+
+.callout-quote__avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: var(--color-moss);
+  color: var(--color-paper);
+}
+
+.callout-quote__avatar svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.callout-quote__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 0.9rem + 1.4vw, 2rem);
   font-weight: 700;
-  max-width: 44ch;
+  color: var(--color-moss);
 }
 
-.callout-band__body {
-  margin-top: var(--space-sm);
-  max-width: 60ch;
-  font-size: var(--fs-md);
-  line-height: 1.6;
-  color: var(--color-text-on-dark-muted);
+/* ---- Innovation showcase: alternating text-card / image-card pairs. The
+   image is a rounded card in normal flow (it scrolls past); each row is
+   exactly as tall as its image (align-items: stretch), so the text card —
+   plain position: sticky — adheres to the top of the viewport and rides up
+   and down purely within the image's extent, releasing at the image's
+   bottom edge. No JS, no transform: native sticky is the smooth motion.
+   Sides alternate via .is-reversed. ---- */
+.showcase-section {
+  padding-top: clamp(2rem, 5vh, 4rem);
+  padding-bottom: var(--space-2xl);
+  background: var(--color-surface);
+}
+
+.showcase {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 5vh, 4.5rem);
+}
+
+.showcase-row {
+  --img-h: 84vh;
+  --sticky-top: clamp(4.5rem, 8vh, 6.5rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
+/* Reversed rows put the image on the left, text on the right. */
+.showcase-row.is-reversed .showcase-row__media {
+  order: 2;
+}
+
+/* Image card: a rounded, inset card in normal flow. Its height sets the row
+   height, and so the extent the sticky text card is allowed to travel. */
+.showcase-row__media {
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  height: var(--img-h);
+  padding: var(--space-md);
+  border-radius: 28px;
+  background: var(--color-surface-tint);
+  box-shadow: 0 34px 70px -40px rgba(28, 20, 18, 0.55);
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+/* The text column is stretched to the image's height and is the sticky
+   card's containing block — so the card can never leave the image's extent.
+   Its padding gives the card breathing room (margin) inside the column. */
+.showcase-row__text {
+  position: relative;
+  padding: 0 clamp(0.5rem, 1.5vw, 1.75rem);
+}
+
+/* Text card fills its half of the screen and simply sticks to the top of the
+   viewport (offset by --sticky-top) as the row scrolls, riding within the
+   image's extent and releasing at its bottom. */
+.showcase-card {
+  position: sticky;
+  top: var(--sticky-top);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: clamp(20rem, 33.6vh, 24rem);
+  padding: clamp(1.4rem, 2.1vw, 2.4rem);
+  border-radius: 28px;
+  background: var(--card-bg);
+  color: var(--card-fg);
+  box-shadow: 0 30px 60px -34px rgba(28, 20, 18, 0.5);
+  /* Card height is fixed and uniform across all six — but product names
+     vary a lot in length ("Chickpea & Soybean Spaghetti / Fettuccine" vs.
+     "Instant Smoothies"). Without a clamp, the longest title pushes the
+     card's content past its fixed height, shoving the arrow (margin-top:
+     auto) out past the card's own bottom edge instead of resting inside it.
+     overflow: hidden is the backstop; the title/sub line-clamps below do the
+     actual truncating so it never gets that far. */
+  overflow: hidden;
+}
+
+.showcase-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.showcase-card__tag {
+  display: inline-flex;
+  padding: 0.4em 1em;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.showcase-card__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.showcase-card__sub {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 0.7rem;
+  max-width: 40ch;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--card-muted);
+}
+
+.showcase-card__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  margin-top: auto;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.showcase-card__arrow svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.showcase-card__arrow:hover {
+  transform: translateY(-2px);
+  background: var(--card-fg);
+  color: var(--card-bg);
+}
+
+@media (max-width: 860px) {
+  .showcase-row {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 0;
+    padding-inline: var(--content-pad);
+  }
+
+  .showcase-row.is-reversed .showcase-row__media {
+    order: -1;
+  }
+
+  .showcase-row__media {
+    position: static;
+    top: auto;
+    order: -1;
+    height: 54vh;
+  }
+
+  .showcase-row__text {
+    padding-block: var(--space-lg);
+  }
+
+  .showcase-card {
+    position: static;
+    top: auto;
+    height: auto;
+    margin-top: -3.5rem;
+    margin-inline: auto;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-card {
+    transform: none;
+  }
 }
 
 /* ---- Products grid ---- */
@@ -695,7 +862,7 @@
 
 .product-card:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-md), var(--glow-hover);
 }
 
 .product-card__media {
@@ -763,20 +930,11 @@
     padding-top: clamp(7rem, 18vh, 9rem);
     padding-bottom: var(--space-2xl);
   }
-
-  .step-row {
-    flex-direction: column;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .info-card,
   .product-card {
-    transition: none;
-  }
-
-  .accordion-item__panel,
-  .accordion-item__icon {
     transition: none;
   }
 }

@@ -17,7 +17,11 @@ import './TraitCards.css'
 // has a fixed aspect-ratio so percentages stay proportionally correct at
 // any width). `rot` is each card's final resting angle, `stackRot` is its
 // angle while piled — tweak either directly to change the look.
-const TRAITS = [
+//
+// Default content for the homepage's "Quality you can verify" instance.
+// Other pages reuse this same deck mechanic with their own `items`/`eyebrow`/
+// `heading`/`id` (see PartnerPage's "Four ways to work with us" section).
+const HOME_TRAITS = [
   {
     label: 'Pesticide Free',
     bg: 'var(--color-sage)',
@@ -92,7 +96,12 @@ const TRAITS = [
 
 const STACK_HOLD_MS = 2000
 
-export default function TraitCards() {
+export default function TraitCards({
+  id = 'quality',
+  eyebrow = 'Our standard',
+  heading = 'Quality you can verify.',
+  items = HOME_TRAITS,
+}) {
   const sectionRef = useRef(null)
   const deckRef = useRef(null)
 
@@ -160,14 +169,14 @@ export default function TraitCards() {
   }, [])
 
   return (
-    <section id="quality" className="traits" ref={sectionRef}>
+    <section id={id} className="traits" ref={sectionRef}>
       <div className="container traits__head">
-        <p className="eyebrow">Our standard</p>
-        <h2 className="section-heading traits__heading">Quality you can verify.</h2>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 className="section-heading traits__heading">{heading}</h2>
       </div>
 
       <div className="traits__deck" ref={deckRef}>
-        {TRAITS.map((t, i) => (
+        {items.map((t, i) => (
           <div
             className="trait-card"
             key={t.label}

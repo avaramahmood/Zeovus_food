@@ -94,6 +94,10 @@
   --shadow-xl: 0px 8px 16px -4px rgba(var(--shadow-color), 0.08), 0px 8px 10px -5px rgba(var(--shadow-color), 0.08);
   --shadow-2xl: 0px 8px 16px -4px rgba(var(--shadow-color), 0.2);
 
+  /* Warm halo cast by buttons/cards on hover (matches the reference pill CTA:
+     a soft amber falloff wrapped in a pale-paper inner glow). */
+  --glow-hover: 0 12px 34px -8px rgba(246, 149, 32, 0.45), 0 0 22px rgba(253, 255, 222, 0.5);
+
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 200ms;
   --dur-med: 400ms;

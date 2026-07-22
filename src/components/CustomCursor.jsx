@@ -3,10 +3,10 @@ import '../styles/cursor.css'
 
 // Ring grows over anything clickable.
 const HOVER_SELECTOR =
-  'a, button, input, select, textarea, [role="button"], .pill-btn, .btn, .info-card, .product-card, .cert-chip'
+  'a, button, input, select, textarea, [role="button"], .pill-btn, .btn, .info-card, .product-card'
 
 // Gets a localized cursor-tracking glow painted into its own background.
-const SPOTLIGHT_SELECTOR = '.pill-btn, .btn, .info-card, .product-card, .cert-chip'
+const SPOTLIGHT_SELECTOR = '.pill-btn, .btn, .info-card, .product-card'
 
 // Rings stay fixed brand colors regardless of background — only the dot's
 // fill is computed (see contrastRgbFor below).

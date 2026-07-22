@@ -1,0 +1,128 @@
+/* ---- "How it works" pipeline (Partner page): 5 big image tiles, fixed
+   straight (no tilt) in strict order — same rounded/shadowed tile language
+   as ProcessGallery's front faces (Manufacturing), joined by arrows so the
+   row reads as one flow. nowrap + shrinkable steps keeps all 5 in a single
+   ordered row rather than wrapping into a grid; the arrow sits between
+   steps, vertically centered on the card. ---- */
+.pipeline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(0.75rem, 2vw, 2rem);
+  /* Full section width (not capped by .container's 1280px), so the 5 cards
+     divide the whole viewport instead of a narrow column — this is what
+     makes them read as "big". Side padding matches .container's own so the
+     row still lines up with the heading above it. */
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) 0.5rem;
+  padding-inline: var(--content-pad);
+}
+
+.pipeline__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(12rem, 24vw, 24rem);
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.pipeline__card {
+  position: relative;
+  width: 100%;
+  /* Portrait, not square — taller relative to its width so the cards read
+     as bigger vertically, not just wider. */
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--color-surface-tint);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 26px 54px -34px rgba(28, 20, 18, 0.55);
+  color: var(--color-text-muted);
+  transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+}
+
+.pipeline__card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 30px 60px -30px rgba(28, 20, 18, 0.62);
+}
+
+.pipeline__num {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--color-forest);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.pipeline__media-tag {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.pipeline__label {
+  margin-top: 1rem;
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  line-height: 1.3;
+  text-align: center;
+  color: var(--color-primary);
+}
+
+.pipeline__arrow {
+  flex-shrink: 0;
+  /* No align-self here — .pipeline uses align-items: flex-start, so this
+     arrow's top starts flush with the card's top, and margin-top below is
+     the ONLY thing positioning it. (It previously also had align-self:
+     center, which centered it against the whole step — card + label — and
+     then margin-top pushed it down again on top of that, landing it well
+     below the card's actual center.) */
+  width: clamp(2rem, 3.5vw, 3rem);
+  /* True card-center: half the card's own height (width * 1.25 aspect-ratio
+     / 2 = width * 0.625), minus half the arrow's own size so the arrow
+     GLYPH's center — not its top edge — lands on the card's center. */
+  margin-top: clamp(6.5rem, 13vw, 13.5rem);
+  color: var(--color-moss);
+}
+
+@media (max-width: 760px) {
+  .pipeline {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pipeline__step {
+    width: min(70vw, 16rem);
+    flex: none;
+  }
+
+  .pipeline__arrow {
+    margin-top: 0;
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipeline__card,
+  .pipeline__card:hover {
+    transition: none;
+  }
+}

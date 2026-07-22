@@ -1,50 +1,73 @@
 import { Link } from 'react-router-dom'
-import PageHero from '../components/PageHero'
-import ProcessAccordion from '../components/ProcessAccordion'
-import CertList from '../components/CertList'
+import VideoHero from '../components/VideoHero'
+import ProcessGallery from '../components/ProcessGallery'
 import { useInView } from '../hooks/useInView'
 
 export default function ManufacturingPage() {
   const process = useInView()
-  const certs = useInView()
+  const closing = useInView()
 
   return (
     <>
-      <PageHero
-        variant="manufacturing"
-        eyebrow="This is where trust is built."
-        title="We are a manufacturing company that happens to sell food."
-        sub="Every product carries the Zeovus Quality Assurance seal — engineered by our R&D team, scaled by our manufacturing lines. Innovation and manufacturing are the same department here."
+      <VideoHero
+        id="manufacturing"
+        kicker="Where"
+        line2="high volume"
+        line2Width={5.2}
+        line3Lead="meets pristine"
+        line3Word="quality"
+        line3Width={12.0}
       />
 
-      <section className="page-section" ref={process.ref}>
+      <section className="process-section" ref={process.ref}>
         <div className="container">
           <div className={`page-section__head reveal ${process.isVisible ? 'is-visible' : ''}`}>
-            <p className="eyebrow">How it&rsquo;s built</p>
-            <h2 className="section-heading">Sourcing to shipment, one system.</h2>
-          </div>
-          <div className={`reveal reveal-delay-1 ${process.isVisible ? 'is-visible' : ''}`}>
-            <ProcessAccordion />
+            <p className="eyebrow process-section__eyebrow">How it&rsquo;s built</p>
+            <h2 className="section-heading process-section__heading">
+              Sourcing to shipment, one system.
+            </h2>
           </div>
         </div>
+        <ProcessGallery />
       </section>
 
-      <section className="page-section page-section--tint" ref={certs.ref}>
+      <section className="page-section" ref={closing.ref}>
         <div className="container">
-          <div className={`page-section__head reveal ${certs.isVisible ? 'is-visible' : ''}`}>
-            <p className="eyebrow">Certifications</p>
-            <h2 className="section-heading">Trust, verified.</h2>
-          </div>
-          <CertList />
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '2.5rem' }}>
-            <Link to="/partner" className="btn btn--primary">
-              Partner with us
-            </Link>
-            <button type="button" className="btn btn--outline">
-              Download our capability overview
-            </button>
-          </div>
+          <blockquote className={`callout-quote reveal ${closing.isVisible ? 'is-visible' : ''}`}>
+            <p className="callout-quote__text">
+              <span className="callout-quote__mark" aria-hidden="true">&ldquo;</span>
+              Every batch that leaves our lines answers to the same standard, whether it&rsquo;s
+              ten kilos or ten thousand — because{' '}
+              <span className="callout-quote__hl">consistency at scale</span> isn&rsquo;t a
+              promise we make, it&rsquo;s a system we built, so that{' '}
+              <span className="callout-quote__hl">precision never gets diluted</span> by volume.
+              <span className="callout-quote__mark" aria-hidden="true">&rdquo;</span>
+            </p>
+            <div className="callout-quote__actions">
+              <Link to="/partner" className="callout-quote__author">
+                <span className="callout-quote__avatar" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+                    strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 17H7a5 5 0 0 1 0-10h2" />
+                    <path d="M15 7h2a5 5 0 0 1 0 10h-2" />
+                    <path d="M8 12h8" />
+                  </svg>
+                </span>
+                <span className="callout-quote__name">Partner with us</span>
+              </Link>
+              <button type="button" className="callout-quote__author">
+                <span className="callout-quote__avatar" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+                    strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 21h14" />
+                  </svg>
+                </span>
+                <span className="callout-quote__name">Download our capability overview</span>
+              </button>
+            </div>
+          </blockquote>
         </div>
       </section>
     </>

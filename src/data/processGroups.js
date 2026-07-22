@@ -1,6 +1,7 @@
-// Manufacturing process cards, grouped so the page reads as a system rather
-// than a flat list (per brief). Each item collapses to its `hook` and
-// expands to reveal `body`.
+// Manufacturing process, grouped into four stages so the page reads as a
+// system rather than a flat list (per brief). `label` is the short word
+// shown on the ProcessGallery flip-cards; `items` (hook/body) are the
+// individual capabilities within that stage.
 export const PROCESS_GROUPS = [
   {
     key: 'sourcing',
@@ -15,7 +16,7 @@ export const PROCESS_GROUPS = [
   },
   {
     key: 'processing',
-    label: 'Processing technologies',
+    label: 'Processing',
     items: [
       {
         key: 'stone-milling',
@@ -41,7 +42,7 @@ export const PROCESS_GROUPS = [
   },
   {
     key: 'quality',
-    label: 'Quality & trust',
+    label: 'Quality',
     items: [
       {
         key: 'packaging-qa',
@@ -62,7 +63,7 @@ export const PROCESS_GROUPS = [
   },
   {
     key: 'scale',
-    label: 'Scale & export',
+    label: 'Export',
     items: [
       {
         key: 'flexible-capacity',

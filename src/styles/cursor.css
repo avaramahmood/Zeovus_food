@@ -34,6 +34,7 @@ html.cursor-fx-enabled *:not(input):not(textarea):not([contenteditable]) {
   justify-content: center;
   border-radius: 50%;
   border: 3px solid var(--color-amber);
+  box-shadow: 0 0 24px rgba(246, 149, 32, 0.5);
 }
 
 .custom-cursor__ring-inner {
@@ -54,6 +55,7 @@ html.cursor-fx-enabled *:not(input):not(textarea):not([contenteditable]) {
   height: 11px;
   border-radius: 50%;
   background: rgb(var(--cursor-rgb, 233 215 186));
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
   transition: opacity 200ms var(--ease-out), width 240ms var(--ease-out), height 240ms var(--ease-out),
     background 220ms var(--ease-out);
 }

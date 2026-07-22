@@ -7,7 +7,6 @@ const NAV_LINKS = [
   { label: 'Our Story', to: '/our-story' },
   { label: 'Innovation', to: '/innovation' },
   { label: 'Manufacturing', to: '/manufacturing' },
-  { label: 'Partner With Us', to: '/partner' },
   { label: 'Products', to: '/products' },
 ]
 
@@ -74,8 +73,8 @@ export default function Header() {
         </nav>
 
         <div className="site-header__actions">
-          <Link to="/contact" className="pill-btn">
-            <span className="pill-btn__label">Get in Touch</span>
+          <Link to="/partner" className="pill-btn">
+            <span className="pill-btn__label">Partner with us</span>
             <span className="pill-btn__circle" aria-hidden="true" />
           </Link>
 

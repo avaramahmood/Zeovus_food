@@ -1,65 +1,51 @@
-import PageHero from '../components/PageHero'
-import CertList from '../components/CertList'
+import VideoHero from '../components/VideoHero'
+import TraitCards from '../components/TraitCards'
+import ProcessGallery from '../components/ProcessGallery'
+import Pipeline from '../components/Pipeline'
 import EnquiryForm from '../components/EnquiryForm'
+import {
+  PARTNERSHIP_TRAITS,
+  WHY_ZEOVUS,
+  WHY_ZEOVUS_LAYOUT,
+  WHY_ZEOVUS_CANVAS_HEIGHT,
+  HOW_IT_WORKS,
+} from '../data/partnerOptions'
 import { useInView } from '../hooks/useInView'
-import { PARTNERSHIP_OPTIONS, WHY_ZEOVUS, HOW_IT_WORKS } from '../data/partnerOptions'
 
 export default function PartnerPage() {
-  const options = useInView()
   const why = useInView()
   const how = useInView()
   const form = useInView()
-  const certs = useInView()
 
   return (
     <>
-      <PageHero
-        variant="partner"
-        eyebrow="Your brand. Our manufacturing."
-        title="We build what you sell."
-        sub="Private label, custom formulation, new categories, or distribution rights — tell us the brief."
+      <VideoHero
+        id="partner"
+        kicker="We build"
+        line2="what"
+        line2Width={1.9}
+        line3Lead="you"
+        line3Word="sell."
+        line3Width={4.9}
       />
 
-      <section className="page-section" ref={options.ref}>
-        <div className="container">
-          <div className={`page-section__head reveal ${options.isVisible ? 'is-visible' : ''}`}>
-            <p className="eyebrow">Partnership options</p>
-            <h2 className="section-heading">Four ways to work with us.</h2>
-          </div>
-          <div className="info-grid">
-            {PARTNERSHIP_OPTIONS.map((opt, i) => (
-              <div
-                className={`info-card reveal ${options.isVisible ? 'is-visible' : ''}`}
-                key={opt.key}
-                style={{ transitionDelay: `${i * 80}ms` }}
-              >
-                <h3 className="info-card__title">{opt.name}</h3>
-                <p className="info-card__body">{opt.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TraitCards
+        id="options"
+        eyebrow="Partnership options"
+        heading="Four ways to work with us."
+        items={PARTNERSHIP_TRAITS}
+      />
 
-      <section className="page-section page-section--tint" ref={why.ref}>
+      <section className="process-section" ref={why.ref}>
         <div className="container">
           <div className={`page-section__head reveal ${why.isVisible ? 'is-visible' : ''}`}>
-            <p className="eyebrow">Why Zeovus</p>
-            <h2 className="section-heading">Six reasons brands manufacture with us.</h2>
-          </div>
-          <div className="info-grid">
-            {WHY_ZEOVUS.map((reason, i) => (
-              <div
-                className={`info-card reveal ${why.isVisible ? 'is-visible' : ''}`}
-                key={reason.title}
-                style={{ transitionDelay: `${i * 70}ms` }}
-              >
-                <h3 className="info-card__title">{reason.title}</h3>
-                <p className="info-card__body">{reason.body}</p>
-              </div>
-            ))}
+            <p className="eyebrow process-section__eyebrow">Why Zeovus</p>
+            <h2 className="section-heading process-section__heading">
+              Six reasons brands manufacture with us.
+            </h2>
           </div>
         </div>
+        <ProcessGallery items={WHY_ZEOVUS} layout={WHY_ZEOVUS_LAYOUT} canvasHeight={WHY_ZEOVUS_CANVAS_HEIGHT} />
       </section>
 
       <section className="page-section" ref={how.ref}>
@@ -68,14 +54,8 @@ export default function PartnerPage() {
             <p className="eyebrow">How it works</p>
             <h2 className="section-heading">From brief to shelf.</h2>
           </div>
-          <div className={`step-row reveal reveal-delay-1 ${how.isVisible ? 'is-visible' : ''}`}>
-            {HOW_IT_WORKS.map((step) => (
-              <div className="step" key={step}>
-                <p className="step__label">{step}</p>
-              </div>
-            ))}
-          </div>
         </div>
+        <Pipeline steps={HOW_IT_WORKS} />
       </section>
 
       <section className="page-section page-section--tint" ref={form.ref}>
@@ -90,15 +70,6 @@ export default function PartnerPage() {
           <div className={`reveal reveal-delay-1 ${form.isVisible ? 'is-visible' : ''}`}>
             <EnquiryForm />
           </div>
-        </div>
-      </section>
-
-      <section className="page-section" ref={certs.ref}>
-        <div className="container">
-          <div className={`page-section__head reveal ${certs.isVisible ? 'is-visible' : ''}`}>
-            <p className="section-sub">Every partnership manufactured to the same certified standard.</p>
-          </div>
-          <CertList />
         </div>
       </section>
     </>
