@@ -103,9 +103,8 @@
 .pages__card-media {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: flex-start;
-  padding: clamp(0.75rem, 1.2vw, 1.15rem);
+  overflow: hidden;
+  /* Fallback tint, visible only if the image below fails to load. */
   background: linear-gradient(
     160deg,
     color-mix(in srgb, var(--photo) 88%, white) 0%,
@@ -119,12 +118,11 @@
   transform: scale(1.06);
 }
 
-.pages__card-media::before {
-  content: '';
-  position: absolute;
-  inset: clamp(0.5rem, 0.8vw, 0.85rem);
-  border: 1px dashed rgba(255, 255, 255, 0.25);
-  border-radius: 0.6rem;
+.pages__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Keeps the label legible over the bottom of any image. */
@@ -133,17 +131,6 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(0deg, rgba(8, 10, 5, 0.85) 0%, rgba(8, 10, 5, 0) 55%);
-}
-
-.pages__card-tag {
-  position: relative;
-  z-index: 1;
-  font-family: var(--font-base);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.3;
-  color: rgba(255, 255, 255, 0.55);
 }
 
 /* ---- Label block, pinned to the bottom of the tall card ---- */
@@ -169,11 +156,10 @@
 .pages__card-label {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-style: italic;
-  font-size: clamp(1rem, 1.5vw, 1.5rem);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  font-weight: var(--weight-display);
+  font-size: clamp(1.08rem, 1.62vw, 1.62rem);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.14;
   text-wrap: balance;
 }
 
@@ -199,7 +185,7 @@
   height: 48%;
 }
 
-/* ---- Mobile: five portrait cards side by side is unreadable on a phone —
+/* ---- Mobile: four portrait cards side by side is unreadable on a phone —
    fall back to a horizontal scroll-snap strip, same pattern as TraitCards.
    The pin stays, so the video still sits behind it. ---- */
 @media (max-width: 860px) {

@@ -14,13 +14,14 @@ const FRAME_PATH = '/Videos/hero-frames'
 
 // `photo` tints each card's background-image placeholder until real
 // photography lands — one tone per card, drawn from the brand palette so the
-// row reads as a set rather than five unrelated blocks.
+// row reads as a set rather than four unrelated blocks. Labels mirror
+// PartnerPage's PARTNERSHIP_TRAITS (see data/partnerOptions.js); all four
+// link through to that page.
 const PAGES = [
-  { key: 'story', label: 'Our Story', photo: '#2a3c22', to: '/our-story' },
-  { key: 'innovation', label: 'Innovation', photo: '#c4400d', to: '/innovation' },
-  { key: 'manufacturing', label: 'Manufacturing & Capabilities', photo: '#4a4f35', to: '/manufacturing' },
-  { key: 'partner', label: 'Partner With Us', photo: '#7d6a0f', to: '/partner' },
-  { key: 'contact', label: 'Contact Us', photo: '#8f2d13', to: '/contact' },
+  { key: 'private-label', label: 'Private Labelling', photo: '#b2bd77', src: 'public/images/PrivateLabelling.png', to: '/partner' },
+  { key: 'custom-formulation', label: 'Custom Formulation', photo: '#c35531', src: 'public/images/CustomFormulationLong.png', to: '/partner' },
+  { key: 'new-category', label: 'New Category Development', photo: '#f69520', src: 'public/images/NewCategoryLong.png', to: '/partner' },
+  { key: 'distribution', label: 'Distribution Partnerships', photo: '#2a3c22', src: 'public/images/DistributionPartnershipsLong.png', to: '/partner' },
 ]
 
 const COUNT = PAGES.length
@@ -81,7 +82,7 @@ export default function PageLinks() {
         <div className="pages__scrim" />
 
         <div className="pages__inner">
-          <p className="pages__eyebrow">Explore Zeovus</p>
+          <p className="pages__eyebrow">Partner With Us</p>
 
           <div className="pages__row">
             {PAGES.map((page, i) => (
@@ -91,12 +92,8 @@ export default function PageLinks() {
                 key={page.key}
                 style={{ '--i': i, '--photo': page.photo }}
               >
-                <div
-                  className="pages__card-media"
-                  role="img"
-                  aria-label={`Placeholder — [IMAGE: ${page.label.toLowerCase()}]`}
-                >
-                  <span className="pages__card-tag">[IMAGE: {page.label.toLowerCase()}]</span>
+                <div className="pages__card-media">
+                  <img className="pages__card-img" src={page.src} alt="" />
                 </div>
 
                 <div className="pages__card-body">

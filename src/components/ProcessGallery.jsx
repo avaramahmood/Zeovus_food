@@ -158,12 +158,8 @@ export default function ProcessGallery({
             aria-label={item.tag ? `${item.tag}: ${item.hook}` : item.hook}
           >
             <span className="process-tile__flip">
-              <span
-                className="process-tile__face process-tile__face--front"
-                role="img"
-                aria-hidden="true"
-              >
-                <span className="process-tile__media-tag">[IMAGE: {item.key}]</span>
+              <span className="process-tile__face process-tile__face--front" aria-hidden="true">
+                <img className="process-tile__media-img" src={item.src} alt="" />
               </span>
               <span className="process-tile__face process-tile__face--back" aria-hidden="true">
                 {item.tag && <span className="process-tile__tag">{item.tag}</span>}

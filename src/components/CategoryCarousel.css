@@ -68,17 +68,23 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  display: flex;
-  align-items: flex-start;
-  padding: clamp(1.5rem, 5vw, 4rem);
+  overflow: hidden;
   /* Ken Burns tied to scroll, not a timer: sits at 1 while the slide waits
      behind the stack, then zooms to 1.06 across its own hold + travel. */
   transform: scale(calc(1 + 0.06 * clamp(0, var(--local), 1)));
+  /* Fallback tint, visible only if the image above it fails to load. */
   background: linear-gradient(
     155deg,
     color-mix(in srgb, var(--photo) 92%, white) 0%,
     color-mix(in srgb, var(--photo) 45%, black) 100%
   );
+}
+
+.carousel__slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .carousel__slide::after {
@@ -87,14 +93,6 @@
   inset: 0;
   z-index: 1;
   background: linear-gradient(0deg, rgba(10, 8, 6, 0.55) 0%, rgba(10, 8, 6, 0) 45%);
-}
-
-.carousel__slide-tag {
-  font-family: var(--font-base);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: color-mix(in srgb, var(--color-cream) 75%, transparent);
 }
 
 /* ---- Pill: identical geometry on every slide (that's what makes the
@@ -122,21 +120,16 @@
   will-change: transform;
 }
 
-/* Theme A (light) / Theme B (dark) — both hand-picked per category in
-   CategoryCarousel.jsx and passed down as custom properties, so the toggle
-   is a straight swap between two curated palettes. */
-.carousel--theme-light .carousel__pill {
-  background: var(--light-bg);
-  color: var(--light-fg);
-}
-
-.carousel--theme-dark .carousel__pill {
-  background: var(--dark-bg);
-  color: var(--dark-fg);
+/* Palette is hand-picked per category in CategoryCarousel.jsx and passed
+   down as custom properties on the slide. */
+.carousel__pill {
+  background: var(--pill-bg);
+  color: var(--pill-fg);
 }
 
 /* Sized for a real product packshot (~72% of the pill's height) rather than
-   a token thumbnail — the PNG is the hero of the card. */
+   a token thumbnail — the PNG is the hero of the card. overflow:hidden so
+   the image is clipped to the circle rather than sitting inside it. */
 .carousel__pill-thumb {
   position: relative;
   flex-shrink: 0;
@@ -145,25 +138,18 @@
   width: clamp(6.5rem, 12vw, 11rem);
   aspect-ratio: 1;
   border-radius: 50%;
+  overflow: hidden;
   background: rgba(255, 255, 255, 0.3);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
-.carousel__pill-thumb::before {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  border: 1px dashed currentColor;
-  border-radius: 50%;
-  opacity: 0.4;
-}
-
-.carousel__pill-thumb-tag {
-  font-family: var(--font-base);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  opacity: 0.55;
+/* Fills the circle edge to edge: cover crops the overflowing axis rather
+   than letterboxing, so there's never a gap between image and rim. */
+.carousel__pill-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .carousel__pill-body {
@@ -174,11 +160,11 @@
 .carousel__pill-title {
   margin: 0 0 0.25em;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-style: italic;
-  font-size: clamp(1.4rem, 3vw, 2.3rem);
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  font-weight: var(--weight-display);
+  font-size: clamp(1.5rem, 3.25vw, 2.5rem);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  line-height: 1.04;
 }
 
 .carousel__pill-tagline {
@@ -203,47 +189,6 @@
 .carousel__pill-arrow svg {
   width: 45%;
   height: 45%;
-}
-
-/* ---- Global UI: sits outside every slide and above the whole stack, so it
-   never travels or gets clipped. ---- */
-.carousel__ui {
-  position: absolute;
-  inset: 0;
-  z-index: calc(var(--count, 1) + 10);
-  pointer-events: none;
-}
-
-.carousel__theme-toggle {
-  position: absolute;
-  top: clamp(1.25rem, 4vh, 2.5rem);
-  right: clamp(1.25rem, 4vw, 2.5rem);
-  pointer-events: auto;
-  display: flex;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border-radius: 999px;
-  background: rgba(10, 8, 6, 0.45);
-  backdrop-filter: blur(6px);
-}
-
-.carousel__theme-toggle button {
-  border: none;
-  background: transparent;
-  color: color-mix(in srgb, var(--color-cream) 80%, transparent);
-  font-family: var(--font-base);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 200ms ease, color 200ms ease;
-}
-
-.carousel__theme-toggle button.is-active {
-  background: var(--color-cream);
-  color: var(--color-ink);
 }
 
 /* ---- Mobile / reduced-motion: JS never publishes --p in these cases, so
@@ -282,19 +227,5 @@
     min-height: 9rem;
     border-radius: 2.75rem;
     padding: 1.25rem 1.5rem;
-  }
-
-  /* Sticky zero-height strip so the toggle stays reachable while scrolling
-     the list, without taking part in the column's flow. */
-  .carousel__ui {
-    position: sticky;
-    inset: auto;
-    order: -1;
-    height: 0;
-    top: clamp(0.75rem, 2vh, 1.25rem);
-  }
-
-  .carousel__theme-toggle {
-    top: 0;
   }
 }

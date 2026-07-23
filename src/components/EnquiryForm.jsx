@@ -1,7 +1,15 @@
 import { useState } from 'react'
 import { ENQUIRY_TYPES } from '../data/partnerOptions'
 
-const INITIAL_FIELDS = { name: '', company: '', country: '', enquiryType: ENQUIRY_TYPES[3], message: '' }
+// Defaults to the last type ('General') by position rather than a hardcoded
+// index, so adding a type to the list can't silently change the default.
+const INITIAL_FIELDS = {
+  name: '',
+  company: '',
+  country: '',
+  enquiryType: ENQUIRY_TYPES.at(-1),
+  message: '',
+}
 
 // UI-only: styled, stateful, shows a client-side confirmation on submit.
 // There's no backend in this project, so no network call is made.

@@ -5,8 +5,6 @@
   height: 100svh;
   overflow: hidden;
   background: var(--color-ink);
-  --ease-bubbly: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --p: 0; /* scroll progress, published by JS */
 }
 
 /* ---- Full-screen video ---- */
@@ -36,7 +34,7 @@
     linear-gradient(88deg, rgba(10, 14, 6, 0.5) 0%, rgba(10, 14, 6, 0) 62%);
 }
 
-/* ---- Headline: three left-aligned lines (this IS the final state) ---- */
+/* ---- Headline: three left-aligned, static lines ---- */
 .hero__title {
   position: absolute;
   left: 0;
@@ -44,31 +42,19 @@
   bottom: clamp(2.25rem, 6vh, 5rem);
   z-index: 2;
 
-  /* Single sources of truth so the spread math below can react to both. */
-  --fs: clamp(2rem, 7vw, 6.5rem);
+  /* Oswald sets narrower than the old geometric face, so the lines gain size
+     to keep filling the frame; the tighter line-height is safe because the
+     face has short descenders. */
+  --fs: clamp(2.2rem, 7.6vw, 7.1rem);
   --pad: clamp(1rem, 5vw, 4.5rem);
-
-  /* Intrinsic width of each shifting line as a multiple of --fs (measured from
-     the rendered font, +~1.5% safety), supplied per-instance via --line2-width/
-     --line3-width (see VideoHero.jsx props) since it depends on that
-     instance's own copy. Because line width scales with font size, CSS can
-     predict where each line ends at any viewport — no JS measurement. */
-  --line2-line: calc(var(--line2-width, 8.6) * var(--fs));
-  --line3-line: calc(var(--line3-width, 8.2) * var(--fs));
-
-  /* Spawn distance = the empty gap between where the line rests and the right
-     edge (minus a 1.5rem breathing margin). It shrinks continuously as the
-     viewport narrows, so the word is never pushed off-screen; the cap keeps the
-     original dramatic fly-in on wide screens where there is room to spare. */
-  --line2-shift: clamp(0px, calc(100vw - var(--pad) - var(--line2-line) - 1.5rem), 13rem);
-  --line3-shift: clamp(0px, calc(100vw - var(--pad) - var(--line3-line) - 1.5rem), 32rem);
 
   padding-inline: var(--pad);
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: var(--weight-display);
   font-size: var(--fs);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: var(--tracking-caps);
   color: var(--color-paper);
   text-shadow: 0 6px 44px rgba(0, 0, 0, 0.32);
 }
@@ -82,107 +68,16 @@
   display: inline-block;
 }
 
-/* Static (non-animated) words inherit the title's tight -0.025em tracking,
-   which is aggressive enough at these font sizes to make adjacent letters
-   (e.g. "r"+"y" in "every") visually touch. Ease it off, matching the
-   tracking already used on the italic line. */
-.hero__word:not(.hero__word--shift) {
-  letter-spacing: -0.01em;
-}
-
-.hero__word-in {
-  display: inline-block;
-}
-
+/* Oswald has no drawn italic, so the accent line is carried by color alone
+   rather than a synthesized skew (see the typography note in tokens.css). */
 .hero__word--fresh {
   color: var(--color-sage);
-  font-style: italic;
-  letter-spacing: -0.01em;
 }
 
 .hero__word--warm {
   color: var(--color-amber);
 }
 
-/* ---- Scroll-linked spread ----
-   At p=0 the word is pushed right by --shift (its spawn position); at p=1 it
-   rests at -(--end): a small nudge left of the native layout. No JS measurement. */
-.hero__word--shift {
-  transform: translate3d(calc(var(--shift, 0px) * (1 - var(--p)) - var(--end, 0px)), 0, 0);
-  will-change: transform;
-}
-
-.hero__word--fresh.hero__word--shift {
-  --shift: var(--line2-shift);
-  --end: 2px;
-}
-
-.hero__word--warm.hero__word--shift {
-  --shift: var(--line3-shift);
-  /* No pull-in: the literal space between the lead words and the shift word
-     in the markup already reads as one space's distance at rest — anything
-     more here would just add extra gap on top of it. */
-  --end: 0px;
-}
-
-/* ---- Entrance: bubbly pop-in (on the inner span so it never fights the
-       horizontal scroll transform on the outer) ---- */
-.is-pop {
-  opacity: 0;
-  animation: hero-pop 0.9s var(--ease-bubbly) both;
-  animation-delay: calc(var(--i, 0) * 0.14s + 0.35s);
-}
-
-@keyframes hero-pop {
-  0% {
-    opacity: 0;
-    transform: translateY(0.45em) scale(0.62);
-    filter: blur(9px);
-  }
-  55% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  72% {
-    transform: translateY(-0.05em) scale(1.05);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-.is-pop-big {
-  opacity: 0;
-  animation: hero-pop-big 1s var(--ease-bubbly) both;
-  animation-delay: calc(var(--i, 0) * 0.14s + 0.35s);
-}
-
-@keyframes hero-pop-big {
-  0% {
-    opacity: 0;
-    transform: scale(0.28) rotate(-7deg);
-    filter: blur(12px);
-  }
-  55% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  78% {
-    transform: scale(1.09) rotate(1.5deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0);
-    filter: blur(0);
-  }
-}
-
-/* The horizontal spread now self-adjusts at every width (see --line2-width /
-   --line3-width), so no per-breakpoint shift overrides are needed. These
-   queries only trim the type and padding on the narrowest phones so the
-   longest line keeps a comfortable margin. */
 @media (max-width: 640px) {
   .hero__title {
     line-height: 1;
@@ -191,7 +86,7 @@
 
 @media (max-width: 360px) {
   .hero__title {
-    --fs: clamp(1.7rem, 7vw, 6.5rem);
+    --fs: clamp(1.85rem, 7.6vw, 7.1rem);
     --pad: clamp(0.85rem, 4vw, 4.5rem);
   }
 }
@@ -199,13 +94,5 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__canvas {
     transform: none;
-  }
-
-  .is-pop,
-  .is-pop-big {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    animation: none;
   }
 }

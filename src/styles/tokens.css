@@ -42,18 +42,40 @@
   --gradient-accent: linear-gradient(120deg, var(--color-orange) 0%, var(--color-amber) 100%);
   --gradient-warm: linear-gradient(160deg, var(--color-cream) 0%, #f3e8d2 100%);
 
-  /* ---- Typography ---- */
+  /* ---- Typography ----
+     Every heading runs on Oswald, a condensed grotesque. Three of its traits
+     drive the heading rules across the app, so they live here as tokens
+     rather than being re-derived in each file:
+       1. It tops out at 700 — there is no 800, and asking for one only gets
+          a synthesized fake-bold that thickens the stems unevenly.
+       2. Its stems are already close together, so the negative tracking a
+          geometric face tolerates makes adjacent letters touch. Display type
+          wants neutral-to-open tracking instead, opening up further at the
+          largest sizes where the condensed rhythm reads tightest.
+       3. It ships no true italic, so `font-style: italic` is synthesized as a
+          skew — on condensed letterforms that smears badly. Accent words are
+          distinguished by color instead (see .hero__word--fresh et al).
+     It also sets ~20% narrower than Poppins at the same font-size, so the
+     display steps below are scaled up to hold the same presence on the page. */
   --font-base: "Ubuntu", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Poppins", "Ubuntu", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Oswald", "Ubuntu Condensed", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --weight-display: 700;
+  --tracking-display: 0.005em;
+  --tracking-display-lg: 0.015em;
+  /* The large display titles are set in caps, where Oswald is strongest.
+     Caps need less tracking the bigger they get, so this stays small — the
+     smaller caps labels (buttons, nav, eyebrows) open up much further. */
+  --tracking-caps: 0.025em;
 
   --fs-xs: clamp(0.78rem, 0.74rem + 0.2vw, 0.88rem);
   --fs-sm: clamp(0.88rem, 0.84rem + 0.2vw, 1rem);
   --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   --fs-md: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
-  --fs-lg: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
-  --fs-xl: clamp(1.9rem, 1.5rem + 2vw, 2.75rem);
-  --fs-2xl: clamp(2.4rem, 1.8rem + 3vw, 3.75rem);
-  --fs-3xl: clamp(3rem, 2.1rem + 4.5vw, 5.25rem);
+  --fs-lg: clamp(1.5rem, 1.28rem + 1.05vw, 2.05rem);
+  --fs-xl: clamp(2.05rem, 1.62rem + 2.15vw, 2.95rem);
+  --fs-2xl: clamp(2.6rem, 1.95rem + 3.25vw, 4.1rem);
+  --fs-3xl: clamp(3.3rem, 2.3rem + 4.9vw, 5.75rem);
 
   /* ---- Radius scale: single base + derived steps ---- */
   --radius: 1.5rem;

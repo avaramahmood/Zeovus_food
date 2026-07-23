@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import VideoHero from '../components/VideoHero'
-import { useInView } from '../hooks/useInView'
 import { INNOVATION_PRODUCTS } from '../data/innovationProducts'
 
 // Brand-tinted card themes, cycled down the showcase so consecutive pairs
@@ -12,30 +11,22 @@ const CARD_THEMES = [
 ]
 
 export default function InnovationPage() {
-  const rnd = useInView()
-
   return (
     <>
       <VideoHero
         id="innovation"
         kicker="Powering"
         line2="innovation through"
-        line2Width={8.6}
         line3Lead="rigorous"
         line3Word="manufacturing"
-        line3Width={12.1}
       />
 
       <section className="showcase-section">
         <div className="showcase">
           {INNOVATION_PRODUCTS.map((p, i) => (
             <div className={`showcase-row ${i % 2 === 1 ? 'is-reversed' : ''}`} key={p.key}>
-              <div
-                className="showcase-row__media"
-                role="img"
-                aria-label={`Placeholder — [IMAGE: ${p.name.toLowerCase()}]`}
-              >
-                <span className="showcase-row__media-tag">[IMAGE: {p.name.toLowerCase()}]</span>
+              <div className="showcase-row__media">
+                <img className="showcase-row__media-img" src={p.src} alt={p.name} />
               </div>
 
               <div className="showcase-row__text">
@@ -70,9 +61,9 @@ export default function InnovationPage() {
         </div>
       </section>
 
-      <section className="page-section" ref={rnd.ref}>
+      <section className="page-section">
         <div className="container">
-          <blockquote className={`callout-quote reveal ${rnd.isVisible ? 'is-visible' : ''}`}>
+          <blockquote className="callout-quote">
             <p className="callout-quote__text">
               <span className="callout-quote__mark" aria-hidden="true">&ldquo;</span>
               Every one of these started as a{' '}

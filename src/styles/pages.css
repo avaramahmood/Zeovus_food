@@ -42,8 +42,9 @@
 
 .page-hero__eyebrow {
   display: inline-flex;
+  font-family: var(--font-display);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-cream);
@@ -54,9 +55,10 @@
 .page-hero__title {
   max-width: 20ch;
   font-size: var(--fs-3xl);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  font-weight: var(--weight-display);
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: var(--tracking-caps);
   color: var(--color-cream);
   text-shadow: 0 3px 24px rgba(20, 14, 8, 0.35);
 }
@@ -131,14 +133,15 @@
 }
 
 .journey-split__media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
   background: var(--color-surface-tint);
-  color: var(--color-text-muted);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  text-align: center;
+}
+
+.journey-split__media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 @media (max-width: 860px) {
@@ -182,9 +185,10 @@
 
 .vision-grid__heading {
   font-size: var(--fs-2xl);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-weight: var(--weight-display);
+  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: var(--tracking-caps);
   color: var(--color-primary);
 }
 
@@ -219,13 +223,18 @@
   align-items: stretch;
   gap: var(--space-md);
   width: 100%;
-  min-height: 19rem;
+  /* Viewport-relative so the three-card stack stays inside 100vh at any
+     screen height — a fixed rem height overflowed on shorter laptops. The
+     clamp keeps the card from getting absurd on very tall/short screens. */
+  min-height: clamp(11rem, 26vh, 17rem);
   padding: var(--space-sm);
   border-radius: 28px;
   background: var(--bg);
   color: var(--fg);
   box-shadow: 0 22px 45px -28px rgba(28, 20, 18, 0.55);
-  margin-top: -7rem;
+  /* Piled state: cards sit almost exactly on top of each other — only a
+     sliver of each one's rounded top edge peeks out beneath the next. */
+  margin-top: clamp(-16rem, -24vh, -10rem);
   transition: margin-top 700ms var(--ease-out) calc(var(--i, 0) * 90ms),
     transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
 }
@@ -240,19 +249,16 @@
 }
 
 .value-card__media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   border-radius: 18px;
   background: rgb(0 0 0 / 0.1);
-  color: inherit;
-  font-size: 0.65rem;
-  font-weight: 600;
-  text-align: center;
-  line-height: 1.3;
-  padding: var(--space-sm);
-  opacity: 0.85;
+}
+
+.value-card__media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .value-card__content {
@@ -288,8 +294,11 @@
   margin-top: 0;
 }
 
+/* Spread state: barely opens up — the cards stay heavily overlapped, each
+   sliding down just far enough to show its title band. Keeps the whole
+   3-card stack well inside 100vh once the section's padding is counted. */
 .values-stack.is-spread .value-card {
-  margin-top: -2.5rem;
+  margin-top: clamp(-9rem, -12vh, -6rem);
 }
 
 .values-stack.is-spread .value-card:first-child {
@@ -299,10 +308,13 @@
 /* Radical, oversized titles — the dominant element in each card. */
 .value-card__title {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4.5vw, 4rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.6rem, 4.9vw, 4.4rem);
+  font-weight: var(--weight-display);
+  text-transform: uppercase;
+  /* Oswald's caps are tall with no descenders to clear, so the title can sit
+     tighter than the 0.92 the old lowercase setting needed. */
+  line-height: 0.96;
+  letter-spacing: var(--tracking-caps);
 }
 
 .value-card__body {
@@ -425,7 +437,8 @@
 .info-card__stat-num {
   font-family: var(--font-display);
   font-size: var(--fs-2xl);
-  font-weight: 800;
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
   line-height: 1;
 }
 
@@ -549,12 +562,15 @@
   text-align: center;
 }
 
+/* Left in sentence case on purpose: unlike the titles around it this runs to
+   several lines of prose, and caps at this size would cost more in
+   readability than they add in presence. */
 .callout-quote__text {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 1rem + 3.4vw, 3.75rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.05rem, 1.05rem + 3.7vw, 4.05rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: var(--tracking-display-lg);
   color: var(--color-primary);
   text-wrap: balance;
 }
@@ -650,8 +666,10 @@
 
 .callout-quote__name {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 0.9rem + 1.4vw, 2rem);
-  font-weight: 700;
+  font-size: clamp(1.25rem, 0.88rem + 1.3vw, 1.85rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
   color: var(--color-moss);
 }
 
@@ -693,16 +711,17 @@
    height, and so the extent the sticky text card is allowed to travel. */
 .showcase-row__media {
   overflow: hidden;
-  display: flex;
-  align-items: flex-end;
   height: var(--img-h);
-  padding: var(--space-md);
   border-radius: 28px;
   background: var(--color-surface-tint);
   box-shadow: 0 34px 70px -40px rgba(28, 20, 18, 0.55);
-  color: var(--color-text-muted);
-  font-size: var(--fs-xs);
-  font-weight: 600;
+}
+
+.showcase-row__media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* The text column is stretched to the image's height and is the sticky
@@ -761,10 +780,11 @@
   -webkit-line-clamp: 2;
   overflow: hidden;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
-  font-weight: 800;
+  font-size: clamp(1.75rem, 2.6vw, 2.6rem);
+  font-weight: var(--weight-display);
+  text-transform: uppercase;
   line-height: 1.02;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--tracking-caps);
 }
 
 .showcase-card__sub {
@@ -844,6 +864,125 @@
   }
 }
 
+/* ---- Products page: no hero, categories only, run down the left ---- */
+.products-page {
+  padding-bottom: var(--space-2xl);
+  background: var(--color-surface);
+}
+
+.products-layout {
+  display: grid;
+  grid-template-columns: minmax(11rem, 17rem) 1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  padding: var(--space-xl) var(--content-pad) 0;
+}
+
+/* ---- Left nav rail ---- */
+.products-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  /* Stays with the banner while the page scrolls; offset clears the fixed
+     site header. */
+  position: sticky;
+  top: clamp(6rem, 13vh, 8rem);
+}
+
+.products-nav__item {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 0.7em 0.9em;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-base);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.products-nav__item:hover {
+  background: var(--color-surface-tint);
+  color: var(--color-primary);
+}
+
+.products-nav__item.is-active {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* ---- Banner: edge-to-edge strip across the very top of the page, wide and
+   short. No radius and no page padding — it runs the full width, and the
+   fixed site header floats over its upper part. ---- */
+.products-banner {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  /* Height rather than aspect-ratio: a banner this wide would be enormously
+     tall at a fixed ratio on a desktop screen. */
+  height: clamp(14rem, 40vh, 28rem);
+  /* The category's own tint shows while its image loads. */
+  background: var(--bg);
+}
+
+/* Darkens the top edge just enough for the header's nav to stay legible over
+   a light banner image. */
+.products-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(10, 8, 6, 0.45) 0%, rgba(10, 8, 6, 0) 100%);
+  pointer-events: none;
+}
+
+.products-banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: products-banner-in var(--dur-med) var(--ease-out);
+}
+
+@keyframes products-banner-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Below this a 17rem rail plus a banner leaves the banner too narrow — the
+   nav becomes a scrollable row above it instead. */
+@media (max-width: 720px) {
+  .products-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .products-layout {
+    padding-top: var(--space-md);
+  }
+
+  .products-nav {
+    position: static;
+    flex-direction: row;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  .products-nav__item {
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .products-banner__img {
+    animation: none;
+  }
+}
+
 /* ---- Products grid ---- */
 .products-grid {
   display: grid;
@@ -866,16 +1005,16 @@
 }
 
 .product-card__media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   height: 10rem;
   background: var(--bg);
-  color: var(--fg);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  text-align: center;
-  padding: var(--space-sm);
+  overflow: hidden;
+}
+
+.product-card__media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .product-card__body {
@@ -907,9 +1046,12 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* A <p>, so it does not pick up the h1–h4 display rule — set explicitly. */
 .address-card__title {
+  font-family: var(--font-display);
   font-size: var(--fs-lg);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
   color: var(--color-primary);
 }
 

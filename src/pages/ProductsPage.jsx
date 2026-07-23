@@ -1,45 +1,47 @@
-import PageHero from '../components/PageHero'
-import { useInView } from '../hooks/useInView'
+import { useState } from 'react'
 import { PRODUCT_CATEGORIES } from '../data/productCategories'
 
+// No hero on this page. The categories are a nav rail down the left; picking
+// one swaps the banner image beside it. First category is selected on load so
+// the page never opens on an empty panel.
 export default function ProductsPage() {
-  const grid = useInView()
+  const [activeKey, setActiveKey] = useState(PRODUCT_CATEGORIES[0].key)
+  const active = PRODUCT_CATEGORIES.find((c) => c.key === activeKey) ?? PRODUCT_CATEGORIES[0]
 
   return (
-    <>
-      <PageHero
-        variant="products"
-        eyebrow="Our range"
-        title="Seven categories. One standard."
-        sub="From flours and pulses to spices and ready-to-eat — every range carries the same Zeovus Quality Assurance standard."
-      />
+    <div className="products-page">
+      {/* The hero held the only <h1>; kept for document structure and screen
+          readers now that nothing on the page states what it is. */}
+      <h1 className="sr-only">Products</h1>
 
-      <section className="page-section" ref={grid.ref}>
-        <div className="container">
-          <div className="products-grid">
-            {PRODUCT_CATEGORIES.map((cat, i) => (
-              <div
-                className={`product-card reveal ${grid.isVisible ? 'is-visible' : ''}`}
-                key={cat.key}
-                style={{ transitionDelay: `${i * 70}ms` }}
-              >
-                <div
-                  className="product-card__media"
-                  role="img"
-                  aria-label={`Placeholder — [IMAGE: ${cat.name.toLowerCase()} hero]`}
-                  style={{ '--bg': cat.light.bg, '--fg': cat.light.fg }}
-                >
-                  [IMAGE: {cat.name.toLowerCase()}]
-                </div>
-                <div className="product-card__body">
-                  <h3 className="product-card__name">{cat.name}</h3>
-                  <p className="product-card__tagline">{cat.tagline}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+      {/* Full-bleed strip across the top of the page, ahead of everything
+          else. Keyed on the category so React swaps the element rather than
+          mutating src — that restarts the fade instead of leaving the old
+          image showing until the new one decodes. */}
+      <div className="products-banner" style={{ '--bg': active.light.bg }}>
+        <img
+          key={active.key}
+          className="products-banner__img"
+          src={active.src}
+          alt={active.name}
+        />
+      </div>
+
+      <div className="products-layout">
+        <nav className="products-nav" aria-label="Product categories">
+          {PRODUCT_CATEGORIES.map((cat) => (
+            <button
+              type="button"
+              key={cat.key}
+              className={`products-nav__item ${cat.key === activeKey ? 'is-active' : ''}`}
+              onClick={() => setActiveKey(cat.key)}
+              aria-current={cat.key === activeKey ? 'true' : undefined}
+            >
+              {cat.name}
+            </button>
+          ))}
+        </nav>
+      </div>
+    </div>
   )
 }

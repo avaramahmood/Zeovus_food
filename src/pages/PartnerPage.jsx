@@ -14,7 +14,6 @@ import { useInView } from '../hooks/useInView'
 
 export default function PartnerPage() {
   const why = useInView()
-  const how = useInView()
   const form = useInView()
 
   return (
@@ -23,10 +22,8 @@ export default function PartnerPage() {
         id="partner"
         kicker="We build"
         line2="what"
-        line2Width={1.9}
         line3Lead="you"
         line3Word="sell."
-        line3Width={4.9}
       />
 
       <TraitCards
@@ -48,9 +45,9 @@ export default function PartnerPage() {
         <ProcessGallery items={WHY_ZEOVUS} layout={WHY_ZEOVUS_LAYOUT} canvasHeight={WHY_ZEOVUS_CANVAS_HEIGHT} />
       </section>
 
-      <section className="page-section" ref={how.ref}>
+      <section className="page-section">
         <div className="container">
-          <div className={`page-section__head reveal ${how.isVisible ? 'is-visible' : ''}`}>
+          <div className="page-section__head">
             <p className="eyebrow">How it works</p>
             <h2 className="section-heading">From brief to shelf.</h2>
           </div>
@@ -60,7 +57,7 @@ export default function PartnerPage() {
 
       <section className="page-section page-section--tint" ref={form.ref}>
         <div className="container">
-          <div className={`page-section__head reveal ${form.isVisible ? 'is-visible' : ''}`}>
+          <div className="page-section__head">
             <p className="eyebrow">Get in touch</p>
             <h2 className="section-heading">
               Tell us what you&rsquo;re building — we&rsquo;ll tell you how fast we can

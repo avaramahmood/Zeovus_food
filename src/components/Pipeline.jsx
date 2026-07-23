@@ -12,8 +12,8 @@ export default function Pipeline({ steps }) {
         <Fragment key={step.label}>
           <div className="pipeline__step">
             <div className="pipeline__card">
+              <img className="pipeline__media-img" src={step.src} alt={step.media.replace(/^IMAGE:\s*/i, '')} />
               <span className="pipeline__num">{i + 1}</span>
-              <span className="pipeline__media-tag">[{step.media}]</span>
             </div>
             <p className="pipeline__label">{step.label}</p>
           </div>

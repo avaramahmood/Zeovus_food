@@ -2,7 +2,23 @@
   position: relative;
   overflow: hidden;
   background: var(--color-cream);
-  padding-bottom: clamp(3rem, 8vh, 5rem);
+  padding-bottom: clamp(1.5rem, 5vh, 3rem);
+  /* Owns a full screen. The dome below is sized to very nearly fill this on
+     its own; min-height is the guarantee for the cases where a cap (70rem
+     wide, or 94vw on a phone) stops it reaching, so any remainder lands as
+     cream below the CTA rather than shortening the section. */
+  min-height: 100vh;
+  min-height: 100svh;
+
+  /* Single source of truth for the circle. Capped by viewport HEIGHT as well
+     as width, because the binding constraint on this section is vertical:
+     the whole thing has to land inside 100vh. Everything below — the crop,
+     where the copy starts, how far the marquee rides up — is derived from
+     this, so the proportions hold at any viewport and the text can never
+     drift out of the visible band. */
+  --dome-d: min(70rem, 94vw, 108vh);
+  /* Share of the circle hidden above the section's top edge. */
+  --dome-crop: 0.34;
 }
 
 /* ---- Dome: an oversized circle cropped by the section's top edge, so only
@@ -12,23 +28,16 @@
 .certs__dome {
   position: relative;
   z-index: 0;
-  width: min(54rem, 86vw);
+  width: var(--dome-d);
   aspect-ratio: 1;
   margin-inline: auto;
   /* Pulls the circle up so its top is cropped away and it reads as an arch
-     rather than a floating ball. */
-  margin-top: clamp(-13rem, -15vw, -5rem);
+     rather than a floating ball. Proportional to the diameter, so the
+     visible arc is always the same share of the circle. */
+  margin-top: calc(var(--dome-d) * var(--dome-crop) * -1);
   border-radius: 50%;
   background: var(--color-ink);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
   text-align: center;
-  /* Bottom padding lifts the copy off the base of the circle to where the
-     arc is still wide enough to hold a full line — and clear of the marquee,
-     which rides up over the bottom of the dome. */
-  padding: 0 clamp(2rem, 8%, 4rem) clamp(4.5rem, 9vw, 7rem);
   transform: translateY(-115%);
   transition: transform 1100ms var(--ease-out);
 }
@@ -37,30 +46,122 @@
   transform: translateY(0);
 }
 
-.certs__dome-body {
-  margin: 0;
-  /* Sized so the block's widest line still clears the curve at the height it
-     sits: at the copy's lowest line the circle is ~36rem across, so a ~29rem
-     measure stays comfortably inside it. */
-  max-width: 24ch;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-style: italic;
-  font-size: clamp(1.5rem, 3.9vw, 3.1rem);
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: var(--color-paper);
-  text-wrap: balance;
+/* ---- Copy area: fills the circle and carves the text to its inside.
+   There is no `shape-inside` in any browser, so this inverts the problem:
+   two full-height floats (one per half) whose shape is everything OUTSIDE
+   the circle, leaving the inside as the only place lines can go.
+   The shape comes from a radial-gradient's alpha — transparent within the
+   circle, opaque beyond it — because a basic shape can't express "half the
+   box minus a disc". 70.71% is where the circle's radius falls as a
+   fraction of the gradient's farthest-corner radius on a square dome
+   (0.5d / 0.707d), so the cut lands exactly on the arc. ---- */
+.certs__dome-copy {
+  position: absolute;
+  inset: 0;
+  /* No padding here on purpose: padding would shift the floats below, and
+     their ellipses would stop lining up with the circle. The text is pushed
+     down from the first paragraph instead. */
 }
+
+.certs__shape {
+  display: block;
+  width: 50%;
+  height: 100%;
+  /* Keeps the text off the arc itself rather than touching it. */
+  shape-margin: clamp(0.75rem, 2%, 1.75rem);
+}
+
+.certs__shape--left {
+  float: left;
+  shape-outside: radial-gradient(
+    circle farthest-corner at 100% 50%,
+    transparent 0 70.71%,
+    #000 70.71%
+  );
+}
+
+.certs__shape--right {
+  float: right;
+  shape-outside: radial-gradient(
+    circle farthest-corner at 0 50%,
+    transparent 0 70.71%,
+    #000 70.71%
+  );
+}
+
+/* One size for everything in the circle — the statement and the trailing
+   sentence are set identically and differ only in colour. No max-width:
+   the shape above is what decides how wide each line can be. */
+.certs__dome-body,
+.certs__dome-tail,
 .specSpan {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-style: italic;
-  font-size: clamp(1.5rem, 3.9vw, 3.1rem);
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-weight: var(--weight-display);
+  /* Scaled off the diameter rather than the viewport, so the copy keeps the
+     same line count — and so the same share of the circle — at every size.
+     The ratio is set at the largest value that still ends the sentence above
+     the marquee on a short viewport. */
+  font-size: clamp(0.95rem, calc(var(--dome-d) * 0.040), 3.2rem);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.certs__dome-body {
+  /* Starts the copy just below the arc's cropped-away top so the block sits
+     in the visible part of the circle. On the paragraph, not the container,
+     so the shape floats stay aligned to the circle. A % resolves against
+     width, which equals height on a square — and since the crop is also a
+     share of the diameter, this stays correct at every viewport. */
+  margin: 0;
+  padding-top: 36%;
+  color: var(--color-paper);
+}
+
+.specSpan {
   color: #c35531;
-  text-wrap: balance;
+}
+
+.certs__dome-tail {
+  margin: 0.85em 0 0;
+}
+
+/* Narrow screens: the circle is small and the same copy wraps to far more
+   (shorter) lines, so it needs a much taller band to sit in. Vertical room
+   is what's plentiful on a phone, so barely crop the circle at all and let
+   the section run taller — it still finishes well inside 100vh. */
+@media (max-width: 640px) {
+  .certs {
+    --dome-crop: 0.12;
+  }
+
+  .certs__dome-body {
+    padding-top: 14%;
+  }
+
+  .certs__dome-body,
+  .certs__dome-tail,
+  .specSpan {
+    font-size: clamp(0.95rem, calc(var(--dome-d) * 0.048), 1.6rem);
+    line-height: 1.28;
+  }
+}
+
+/* Each word is paper-white, dimmed to near-invisible against the ink dome
+   until --lit (a fractional word count from CertMarquee.jsx) passes its
+   index. The subtraction gives a soft leading edge — the word currently
+   being reached is part-lit rather than snapping on. */
+.certs__word {
+  color: var(--color-paper);
+  opacity: clamp(0.22, calc(var(--lit, 0) - var(--w, 0) + 0.22), 1);
+  transition: opacity 140ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certs__word {
+    transition: none;
+  }
 }
 
 /* ---- Marquee, overlapping the dome's bottom arc ---- */
@@ -68,8 +169,10 @@
   position: relative;
   z-index: 2;
   overflow: hidden;
-  /* Rides up over the dome's bottom arc, the way the reference's row does. */
-  margin-top: clamp(-6rem, -7.5vw, -3rem);
+  /* Rides up over the dome's bottom arc, the way the reference's row does.
+     Tied to the diameter so it always covers the same share of the arc —
+     the part below the copy — however big the circle is. */
+  margin-top: calc(var(--dome-d) * -0.18);
   padding-block: 0.75rem;
 }
 
@@ -155,20 +258,24 @@
 
 .certs__pill-label {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.1rem, 1.9vw, 1.75rem);
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-size: clamp(1.18rem, 2.05vw, 1.9rem);
+  letter-spacing: var(--tracking-display);
 }
 
 /* ---- Message + CTA ---- */
 .certs__foot {
   position: relative;
   z-index: 2;
-  margin-top: clamp(2.5rem, 6vh, 4rem);
+  /* The marquee's negative margin pulls this up with it, so the offset has
+     to put the message back below the dome's bottom arc — otherwise it
+     lands on the dark circle and stops being readable. Scaled off the
+     diameter, since that's what decides where the arc ends. */
+  margin-top: calc(var(--dome-d) * 0.07 + 0.5rem);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(1.5rem, 4vh, 2.5rem);
+  gap: clamp(1rem, 2.5vh, 1.5rem);
   text-align: center;
   padding-inline: clamp(1.25rem, 5vw, 2rem);
 }
@@ -229,5 +336,151 @@
 
   .certs__cta:hover {
     transform: none;
+  }
+}
+
+/* ---- ZQA panel: sits directly below the certifications screen. Its own
+   section so .certs above can stay pinned to exactly 100svh. ---- */
+.zqa {
+  background: var(--color-cream);
+  padding: clamp(2.5rem, 8vh, 5rem) var(--content-pad) clamp(3rem, 9vh, 6rem);
+}
+
+.zqa__inner {
+  max-width: 78rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+/* ---- Left: the checklist, on paper ---- */
+.zqa__panel {
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.zqa__eyebrow {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+}
+
+.zqa__panel-title {
+  margin: 0.35em 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.1;
+  color: var(--color-forest);
+}
+
+.zqa__panel-lead {
+  margin: 0.9em 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.zqa__list {
+  margin: 1.25em 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.zqa__step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.zqa__tick {
+  width: 1.05em;
+  height: 1.05em;
+  margin-top: 0.15em;
+  color: var(--color-olive);
+}
+
+/* ---- Right: what the mark means ---- */
+.zqa__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  line-height: 1.04;
+  color: var(--color-forest);
+}
+
+.zqa__sub {
+  margin: 0.3em 0 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--color-olive);
+}
+
+.zqa__text {
+  margin: 1em 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+/* The three headline figures from the ZQA architecture. */
+.zqa__stats {
+  margin: 1.5em 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 3vw, 2.25rem);
+}
+
+.zqa__stat {
+  display: flex;
+  flex-direction: column;
+  max-width: 9rem;
+}
+
+.zqa__stat-value {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  line-height: 1;
+  color: var(--color-terracotta);
+}
+
+.zqa__stat-label {
+  margin-top: 0.35em;
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+.zqa__kicker {
+  margin: 1.5em 0 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-olive);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--color-forest);
+}
+
+@media (max-width: 860px) {
+  .zqa__inner {
+    grid-template-columns: 1fr;
   }
 }

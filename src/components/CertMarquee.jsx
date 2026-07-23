@@ -56,6 +56,28 @@ const CERTIFICATIONS = [
   { name: 'Vegan', icon: 'sprout', color: '#2a8f8f' },
 ]
 
+// The 10-step control process every product runs through, as listed on the
+// ZQA one-pager.
+const ZQA_STEPS = [
+  'Supplier qualification and audit',
+  'Raw material identity testing',
+  'Microbial contamination screening',
+  'Heavy metal analysis',
+  'Pesticide residue testing',
+  'In-process quality checks',
+  'Stability and shelf-life studies',
+  'Final product verification',
+  'Packaging integrity testing',
+  'Storage condition monitoring',
+]
+
+// Headline figures behind the seal.
+const ZQA_STATS = [
+  { value: '12', label: 'step quality architecture' },
+  { value: '825', label: 'verified testing parameters' },
+  { value: '3', label: 'layer testing protocol' },
+]
+
 // The track holds this many identical copies of the list and slides left by
 // exactly one copy's width before looping, which is what makes the seam
 // invisible. It needs to be high enough that the copies still spanning the
@@ -64,8 +86,27 @@ const CERTIFICATIONS = [
 // the right edge mid-cycle. 4 leaves comfortable headroom at any width.
 const COPIES = 4
 
+// The sentence following "it's our DNA." — split to words so each can be lit
+// individually as the section scrolls up. Kept as one string rather than a
+// pre-split array so the copy stays readable/editable here.
+const DNA_TAIL =
+  'Every product is crafted to uncompromising standards, sourced through direct relationships with farmers, and traceable from their fields to your table.'
+const DNA_WORDS = DNA_TAIL.split(' ')
+
+// Where in the viewport the word-by-word reveal runs: starts when the
+// paragraph's top is 82% down the screen, finishes by the time it reaches
+// 30%. Between those two points every word lights in sequence.
+const LIT_START_VH = 0.82
+const LIT_END_VH = 0.3
+
+// Words kept lit beyond the raw progress count, so the last word is fully
+// white a little before the paragraph leaves the reveal zone rather than
+// only at the exact end point.
+const LIT_OVERSHOOT = 3
+
 export default function CertMarquee() {
   const sectionRef = useRef(null)
+  const tailRef = useRef(null)
 
   // Drops the dome in once the section comes into view.
   useEffect(() => {
@@ -95,15 +136,78 @@ export default function CertMarquee() {
     return () => io.disconnect()
   }, [])
 
+  // Publishes --lit (a word count, fractional) from scroll position; the CSS
+  // turns that into each word's opacity, so the paragraph fills in from dim
+  // to white one word at a time. Nothing is written per-word from JS.
+  useEffect(() => {
+    const tail = tailRef.current
+    if (!tail) return undefined
+
+    // Reduced motion gets the finished state outright — the copy is the
+    // point, the reveal isn't.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      tail.style.setProperty('--lit', DNA_WORDS.length + LIT_OVERSHOOT)
+      return undefined
+    }
+
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const vh = window.innerHeight || 1
+      const top = tail.getBoundingClientRect().top
+      const start = vh * LIT_START_VH
+      const end = vh * LIT_END_VH
+      const p = Math.min(Math.max((start - top) / (start - end), 0), 1)
+      tail.style.setProperty('--lit', (p * (DNA_WORDS.length + LIT_OVERSHOOT)).toFixed(3))
+    }
+
+    const onScroll = () => {
+      if (raf) return
+      raf = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
   return (
+    <>
     <section id="certifications" className="certs" ref={sectionRef} aria-label="Certifications">
       {/* Copy adapted from Zeovus's own wording on zeovusfood.com. */}
       <div className="certs__dome">
-        <p className="certs__dome-body">
-          Quality is not a department at Zeovus<br></br><span className = "specSpan">it&rsquo;s our DNA.</span><br></br> Every product is crafted to
-          uncompromising standards, sourced through direct relationships with farmers, and
-          traceable from their fields to your table.
-        </p>
+        {/* Carries the two shape-outside floats that carve the text area to
+            the circle, so every line wraps to the arc rather than to a
+            rectangle. All copy inside is set at one size. */}
+        <div className="certs__dome-copy">
+          {/* Both shapes must precede the copy: a float can never sit higher
+              than the point in the flow where it's encountered, so a
+              ::after float lands below the text and its half of the circle
+              stops lining up. Real elements, in order, keeps them level. */}
+          <span className="certs__shape certs__shape--left" aria-hidden="true" />
+          <span className="certs__shape certs__shape--right" aria-hidden="true" />
+
+          <p className="certs__dome-body">
+            Quality is not a department at Zeovus
+            <br />
+            <span className="specSpan">it&rsquo;s our DNA.</span>
+          </p>
+
+          {/* Lit word by word on scroll (--lit, published from
+              CertMarquee.jsx); same size as the statement above. */}
+          <p className="certs__dome-tail" ref={tailRef}>
+            {DNA_WORDS.map((word, i) => (
+              <span className="certs__word" key={`${word}-${i}`} style={{ '--w': i }}>
+                {word}{' '}
+              </span>
+            ))}
+          </p>
+        </div>
       </div>
 
       <div className="certs__marquee">
@@ -137,5 +241,66 @@ export default function CertMarquee() {
         </a>
       </div>
     </section>
+
+      {/* Kept as its own section rather than folded into .certs above: that
+          one is sized to fill exactly 100svh, and adding content inside it
+          would push the dome and marquee back out of that budget. */}
+      <section className="zqa" aria-labelledby="zqa-title">
+        <div className="zqa__inner">
+          {/* Left: the control process, as a checklist. */}
+          <div className="zqa__panel">
+            <p className="zqa__eyebrow">Quality Assurance</p>
+            <h3 className="zqa__panel-title">Our promise made tangible</h3>
+            <p className="zqa__panel-lead">
+              Every Zeovus product undergoes a rigorous quality control process:
+            </p>
+            <ul className="zqa__list">
+              {ZQA_STEPS.map((step) => (
+                <li className="zqa__step" key={step}>
+                  <svg className="zqa__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m5 13 4.5 4.5L19 7" />
+                  </svg>
+                  {step}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Right: what the mark means. */}
+          <div className="zqa__body">
+            <h2 className="zqa__title" id="zqa-title">
+              Quality &amp; Certifications
+            </h2>
+            <p className="zqa__sub">Excellence through verification</p>
+
+            <p className="zqa__text">
+              Every product we create earns the Zeovus Quality Assurance Seal only after
+              passing our proprietary, 12-step quality architecture built on 825 verified and
+              validated testing parameters. From supplier audits to raw material
+              authentication, every stage is verified, validated, and proven.
+            </p>
+            <p className="zqa__text">
+              Our triple-layer testing protocol — covering incoming materials, in-process
+              monitoring, and in-house certified finished goods — ensures unmatched safety,
+              purity, and consistency.
+            </p>
+
+            <ul className="zqa__stats">
+              {ZQA_STATS.map((stat) => (
+                <li className="zqa__stat" key={stat.label}>
+                  <span className="zqa__stat-value">{stat.value}</span>
+                  <span className="zqa__stat-label">{stat.label}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="zqa__kicker">
+              When you see the <strong>ZQA</strong> mark, you&rsquo;re not just holding a
+              product that meets global standards — you&rsquo;re holding one that defines them.
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

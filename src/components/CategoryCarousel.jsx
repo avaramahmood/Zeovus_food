@@ -1,69 +1,71 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import './CategoryCarousel.css'
 
-// 7 categories, each with a hand-tuned palette rather than one mixed from a
-// brand token: deriving light/dark variants algorithmically turned the
-// earthier brand hues (gold, tan) into muddy khakis, so every category
-// instead defines its own `light` and `dark` pair explicitly — both always
-// present, so the theme toggle can never land on an undefined variant.
-// `fg` is picked per pair for contrast against its own `bg`.
+// 6 categories, each with a hand-tuned palette rather than one mixed from a
+// brand token: deriving variants algorithmically turned the earthier brand
+// hues (gold, tan) into muddy khakis, so every category instead defines its
+// own dark `bg` explicitly, with `fg` picked for contrast against it.
 // `photo` tints that category's photo placeholder behind everything.
 const CATEGORIES = [
   {
     key: 'staples',
     name: 'Staples & Dry Groceries',
+    src: 'public/images/StapleandDryGroceries.png',
+    packshotSrc: 'public/images/staplesub.png',
     tagline: 'Rice, flours & pantry essentials, done right.',
     photo: '#6b4a2a',
-    light: { bg: '#f0d9a8', fg: '#4a3418' },
-    dark: { bg: '#6b4a2a', fg: '#f7e9cf' },
+    bg: '#6b4a2a',
+    fg: '#f7e9cf',
   },
   {
     key: 'spices',
     name: 'Spices & Seasonings',
+    src: 'public/images/SpicesAndSeasoning.png',
+    packshotSrc: 'public/images/spicessub.png',
     tagline: 'Guntur chillies, aged spice, blended for depth.',
     photo: '#8f2d13',
-    light: { bg: '#f2a98c', fg: '#5c2210' },
-    dark: { bg: '#8f2d13', fg: '#ffe3d5' },
+    bg: '#8f2d13',
+    fg: '#ffe3d5',
   },
   {
     key: 'instant',
     name: 'Ready-to-Eat & Instant Foods',
+    src: 'public/images/readytoeat.png',
+    packshotSrc: 'public/images/ChickpeaSoyabeanSpagetiProduct.png',
     tagline: 'Restaurant flavour, ready in minutes.',
     photo: '#c4400d',
-    light: { bg: '#ffb98a', fg: '#5e2708' },
-    dark: { bg: '#c4400d', fg: '#fff0e4' },
+    bg: '#c4400d',
+    fg: '#fff0e4',
   },
   {
     key: 'condiments',
     name: 'Condiments & Sauces',
+    src: 'public/images/Condiments&Sauces.png',
+    packshotSrc: 'public/images/Sauceessub.png',
     tagline: 'The finishing touch for every plate.',
     photo: '#7d6a0f',
-    light: { bg: '#f5dd7a', fg: '#4a3f06' },
-    dark: { bg: '#7d6a0f', fg: '#fbf3cd' },
-  },
-  {
-    key: 'beverages',
-    name: 'Beverages & Wellness Drinks',
-    tagline: 'Nourishing sips, naturally sourced.',
-    photo: '#4e6b2c',
-    light: { bg: '#d3e0a3', fg: '#33421a' },
-    dark: { bg: '#4e6b2c', fg: '#eef5d9' },
+    bg: '#7d6a0f',
+    fg: '#fbf3cd',
   },
   {
     key: 'snacking',
     name: 'Healthy Snacking',
+    src: 'public/images/HealthySnacking.png',
+    packshotSrc: 'public/images/frozensub.jpg',
     tagline: 'Guilt-free bites, full of flavour.',
     photo: '#3f5c1c',
-    light: { bg: '#c2dd8e', fg: '#2c3f13' },
-    dark: { bg: '#3f5c1c', fg: '#eef7dc' },
+    bg: '#3f5c1c',
+    fg: '#eef7dc',
   },
   {
-    key: 'gifting',
-    name: 'Gifting & Festival Packs',
-    tagline: 'Curated hampers for every celebration.',
-    photo: '#6b1526',
-    light: { bg: '#e8a3b0', fg: '#4d1420' },
-    dark: { bg: '#6b1526', fg: '#ffdfe5' },
+    key: 'beverages',
+    name: 'Beverages & Drinks',
+    src: 'public/images/Beverages&juices-clean.png',
+    packshotSrc: 'public/images/Juicesub.png',
+    tagline: 'Brews, blends & refreshers worth pouring.',
+    photo: '#1d5566',
+    bg: '#1d5566',
+    fg: '#e0f2f7',
   },
 ]
 
@@ -71,7 +73,6 @@ const COUNT = CATEGORIES.length
 
 export default function CategoryCarousel() {
   const sectionRef = useRef(null)
-  const [theme, setTheme] = useState('light')
 
   // JS does exactly one thing here: publish --p (0 → COUNT-1) from the raw
   // scroll position. Everything visual — which slide is where, which pill is
@@ -114,7 +115,7 @@ export default function CategoryCarousel() {
   return (
     <section
       id="products"
-      className={`carousel carousel--theme-${theme}`}
+      className="carousel"
       ref={sectionRef}
       aria-label="Product categories"
       style={{ '--count': COUNT }}
@@ -127,18 +128,12 @@ export default function CategoryCarousel() {
             style={{
               '--i': i,
               '--photo': cat.photo,
-              '--light-bg': cat.light.bg,
-              '--light-fg': cat.light.fg,
-              '--dark-bg': cat.dark.bg,
-              '--dark-fg': cat.dark.fg,
+              '--pill-bg': cat.bg,
+              '--pill-fg': cat.fg,
             }}
           >
-            <div
-              className="carousel__slide-media"
-              role="img"
-              aria-label={`Placeholder — [IMAGE: ${cat.name.toLowerCase()} hero]`}
-            >
-              <span className="carousel__slide-tag">[IMAGE: {cat.name.toLowerCase()} hero]</span>
+            <div className="carousel__slide-media">
+              <img className="carousel__slide-img" src={cat.src} alt="" />
             </div>
 
             {/* Every slide carries its own complete pill, identically placed
@@ -146,12 +141,8 @@ export default function CategoryCarousel() {
                 slide's z-index, so the one below is simply uncovered as this
                 slide's bottom edge rises past it. */}
             <div className="carousel__pill">
-              <span
-                className="carousel__pill-thumb"
-                role="img"
-                aria-label={`Placeholder — [PNG: ${cat.name.toLowerCase()} packshot]`}
-              >
-                <span className="carousel__pill-thumb-tag">PNG</span>
+              <span className="carousel__pill-thumb">
+                <img className="carousel__pill-thumb-img" src={cat.packshotSrc} alt={`${cat.name} packshot`} />
               </span>
               <span className="carousel__pill-body">
                 <h3 className="carousel__pill-title">{cat.name}</h3>
@@ -165,29 +156,6 @@ export default function CategoryCarousel() {
             </div>
           </div>
         ))}
-
-        {/* Global UI, above every slide and outside them, so it never moves
-            or gets clipped by a slide's travel. */}
-        <div className="carousel__ui">
-          <div className="carousel__theme-toggle" role="group" aria-label="Card color theme">
-            <button
-              type="button"
-              className={theme === 'light' ? 'is-active' : ''}
-              onClick={() => setTheme('light')}
-              aria-pressed={theme === 'light'}
-            >
-              Light
-            </button>
-            <button
-              type="button"
-              className={theme === 'dark' ? 'is-active' : ''}
-              onClick={() => setTheme('dark')}
-              aria-pressed={theme === 'dark'}
-            >
-              Dark
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   )

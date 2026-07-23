@@ -8,6 +8,7 @@ const VALUES = [
     title: 'Vision',
     tag: 'To be the world’s most trusted source of nature’s best food.',
     image: 'premium raw spices and grain fields, macro close-up',
+    src: 'public/images/Vision.png',
     bg: '#f7dcdc',
     fg: '#2f6b63',
   },
@@ -15,6 +16,7 @@ const VALUES = [
     title: 'Mission',
     tag: 'Manufacturing and exporting FMCG-grade staples the world can rely on.',
     image: 'quality-assurance lab / sealing line',
+    src: 'public/images/Mission.png',
     bg: '#f4ecd8',
     fg: '#3e4a1f',
   },
@@ -22,6 +24,7 @@ const VALUES = [
     title: 'Values',
     tag: 'Quality, trust, and innovation guide every decision we make.',
     image: 'food scientists trialing a new formulation',
+    src: 'public/images/Values.png',
     bg: 'var(--color-orange)',
     fg: 'var(--color-cream)',
     badge: 'Global-Ready',
@@ -74,9 +77,7 @@ function useValuesStack() {
 
 export default function OurStoryPage() {
   const journey = useInView()
-  const pillars = useInView()
   const valuesStackRef = useValuesStack()
-  const commitment = useInView()
 
   return (
     <>
@@ -84,14 +85,12 @@ export default function OurStoryPage() {
         id="story"
         kicker="Delivering"
         line2="nature's best"
-        line2Width={5.9}
         line3Lead="with absolute"
         line3Word="trust."
-        line3Width={10.9}
       />
 
       <section className="journey-split" ref={journey.ref}>
-        <div className={`journey-split__text reveal ${journey.isVisible ? 'is-visible' : ''}`}>
+        <div className="journey-split__text">
           <p className="eyebrow">Our journey</p>
           <h2 className="section-heading">An undated story, still being written.</h2>
           <p className="journey-split__body">
@@ -106,19 +105,19 @@ export default function OurStoryPage() {
             isn&rsquo;t won by the raw ingredient alone. It is forged by what happens to it next.
           </p>
         </div>
-        <div
-          className={`journey-split__media reveal reveal-delay-2 ${journey.isVisible ? 'is-visible' : ''}`}
-          role="img"
-          aria-label="Placeholder — [IMAGE: our journey — sourcing to manufacturing]"
-        >
-          <span className="journey-split__media-tag">[IMAGE: our journey]</span>
+        <div className={`journey-split__media reveal reveal-delay-2 ${journey.isVisible ? 'is-visible' : ''}`}>
+          <img
+            className="journey-split__media-img"
+            src="public/images/StoryBoard.png"
+            alt="Our journey — sourcing to manufacturing"
+          />
         </div>
       </section>
 
-      <section className="page-section" ref={pillars.ref}>
+      <section className="page-section">
         <div className="vision-grid">
-          <div className={`vision-grid__text reveal ${pillars.isVisible ? 'is-visible' : ''}`}>
-            <h2 className="vision-grid__heading">Standards Global</h2>
+          <div className="vision-grid__text">
+            <h2 className="vision-grid__heading">Global Standards</h2>
             <p className="vision-grid__body">
               We manufacture and export FMCG-grade staples, spices, and ready-to-eat foods that
               meet the stringent requirements of the world&rsquo;s most demanding retailers,
@@ -138,12 +137,8 @@ export default function OurStoryPage() {
                 key={v.title}
                 style={{ '--i': i, '--bg': v.bg, '--fg': v.fg }}
               >
-                <div
-                  className="value-card__media"
-                  role="img"
-                  aria-label={`Placeholder — [IMAGE: ${v.image}]`}
-                >
-                  <span className="value-card__media-tag">[IMAGE: {v.image}]</span>
+                <div className="value-card__media">
+                  <img className="value-card__media-img" src={v.src} alt={v.image} />
                 </div>
                 <div className="value-card__content">
                   <h3 className="value-card__title">{v.title}</h3>
@@ -162,9 +157,9 @@ export default function OurStoryPage() {
         </div>
       </section>
 
-      <section className="page-section" ref={commitment.ref}>
+      <section className="page-section">
         <div className="container">
-          <blockquote className={`callout-quote reveal ${commitment.isVisible ? 'is-visible' : ''}`}>
+          <blockquote className="callout-quote">
             <p className="callout-quote__text">
               <span className="callout-quote__mark" aria-hidden="true">&ldquo;</span>
               We commit 1% of our profits to programs that support{' '}

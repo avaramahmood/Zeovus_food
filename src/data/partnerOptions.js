@@ -7,8 +7,8 @@ export const PARTNERSHIP_TRAITS = [
     label: 'Private Labelling',
     bg: 'var(--color-sage)',
     fg: 'var(--color-forest)',
-    left: 8,
-    top: 70,
+    left: 23,
+    top: 58,
     rot: -6,
     stackRot: 4,
     stackX: -12,
@@ -16,13 +16,14 @@ export const PARTNERSHIP_TRAITS = [
     ox: 10,
     oy: 6,
     media: 'IMAGE: private label packaging line, macro',
+    src: 'public/images/packagingsmall.png',
   },
   {
     label: 'Custom Formulation',
     bg: 'var(--color-terracotta)',
     fg: 'var(--color-cream)',
-    left: 32,
-    top: 30,
+    left: 41,
+    top: 42,
     rot: 5,
     stackRot: -6,
     stackX: 10,
@@ -30,13 +31,14 @@ export const PARTNERSHIP_TRAITS = [
     ox: 12,
     oy: 8,
     media: 'IMAGE: R&D formulation trial, lab bench',
+    src: 'public/images/customformulationsmall.png',
   },
   {
     label: 'New Category Development',
     bg: 'var(--color-amber)',
     fg: 'var(--color-forest)',
-    left: 62,
-    top: 70,
+    left: 59,
+    top: 58,
     rot: -4,
     stackRot: 3,
     stackX: -8,
@@ -44,13 +46,14 @@ export const PARTNERSHIP_TRAITS = [
     ox: 9,
     oy: 7,
     media: 'IMAGE: new product prototypes, tasting table',
+    src: 'public/images/newcategorysmall.png',
   },
   {
     label: 'Distribution Partnerships',
     bg: 'var(--color-forest)',
     fg: 'var(--color-cream)',
-    left: 88,
-    top: 30,
+    left: 77,
+    top: 42,
     rot: 7,
     stackRot: -5,
     stackX: 9,
@@ -58,15 +61,16 @@ export const PARTNERSHIP_TRAITS = [
     ox: 13,
     oy: 9,
     media: 'IMAGE: export pallets, loading dock',
+    src: 'public/images/distributionsmall.png',
   },
 ]
 
 export const HOW_IT_WORKS = [
-  { label: 'Tell us the brief', media: 'IMAGE: brief intake call, notes on the table' },
-  { label: 'We send a sample kit', media: 'IMAGE: sample kit unboxing, macro' },
-  { label: 'We formulate and refine together', media: 'IMAGE: formulation trial, tasting panel' },
-  { label: 'You trial at a flexible MOQ', media: 'IMAGE: small-batch trial run, pilot line' },
-  { label: 'We scale with you', media: 'IMAGE: full production line, high volume' },
+  { label: 'Tell us the brief', media: 'IMAGE: brief intake call, notes on the table', src: 'public/images/step1.png' },
+  { label: 'We send a sample kit', media: 'IMAGE: sample kit unboxing, macro', src: 'public/images/step2.png' },
+  { label: 'We formulate and refine together', media: 'IMAGE: formulation trial, tasting panel', src: 'public/images/step3.png' },
+  { label: 'You trial at a flexible MOQ', media: 'IMAGE: small-batch trial run, pilot line', src: 'public/images/step4.png' },
+  { label: 'We scale with you', media: 'IMAGE: full production line, high volume', src: 'public/images/step5.png' },
 ]
 
 // Reuses ProcessGallery's exact scattered-mosaic mechanic (Manufacturing) —
@@ -78,31 +82,37 @@ export const HOW_IT_WORKS = [
 export const WHY_ZEOVUS = [
   {
     key: 'manufacture-what-we-innovate',
+    src: 'public/images/manufacture.png',
     hook: 'We manufacture what we innovate.',
     body: 'R&D and production are the same department — what we formulate, we scale. No third-party gaps, no lost-in-translation moments.',
   },
   {
     key: 'nutrition-that-moves-the-needle',
+    src: 'public/images/Nutrition.png',
     hook: 'Nutrition that actually moves the needle.',
     body: 'Not marginal improvements — category-redefining specs that give your brand a story worth telling on shelf.',
   },
   {
     key: 'clean-by-design',
+    src: 'public/images/design.png',
     hook: 'Clean by design, not by exception.',
     body: 'No preservatives, no artificial flavours, no refined flour — built into the formulation from day one, not added as an afterthought.',
   },
   {
     key: 'global-trade-handled',
+    src: 'public/images/global.png',
     hook: 'Global trade, handled.',
     body: 'BRCGS, Halal, Kosher, HACCP, batch-level traceability — the paperwork your buyers ask for is already done.',
   },
   {
     key: 'start-small-scale-fast',
+    src: 'public/images/smallscale.png',
     hook: 'Start small. Scale fast.',
     body: "Trial orders and retail contracts run on the same lines — we're built to flex with your demand, not against it.",
   },
   {
     key: 'flavours-global-palates',
+    src: 'public/images/flavours.png',
     hook: 'Flavours global palates already reach for.',
     body: 'Every product is benchmarked against what health-conscious consumers worldwide are actively buying — familiar taste, credible nutrition, shelf-ready anywhere.',
   },
@@ -122,4 +132,11 @@ export const WHY_ZEOVUS_LAYOUT = {
 
 export const WHY_ZEOVUS_CANVAS_HEIGHT = '82vw'
 
-export const ENQUIRY_TYPES = ['Private Label', 'Custom Formulation', 'Distribution', 'General']
+// 'General' stays last — EnquiryForm defaults the select to the final entry.
+export const ENQUIRY_TYPES = [
+  'Private Label',
+  'Custom Formulation',
+  'Development',
+  'Distribution',
+  'General',
+]

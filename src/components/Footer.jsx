@@ -9,15 +9,13 @@ const COMPANY_LINKS = [
   { label: 'Contact Us', to: '/contact' },
 ]
 
-// Mirrors CategoryCarousel.jsx's 7 categories.
+// Mirrors CategoryCarousel.jsx's 5 categories.
 const PRODUCT_LINKS = [
   'Staples & Dry Groceries',
   'Spices & Seasonings',
   'Ready-to-Eat & Instant Foods',
   'Condiments & Sauces',
-  'Beverages & Wellness Drinks',
   'Healthy Snacking',
-  'Gifting & Festival Packs',
 ]
 
 // Mirrors CertMarquee.jsx's 8 certifications.

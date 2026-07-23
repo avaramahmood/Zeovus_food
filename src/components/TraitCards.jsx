@@ -13,84 +13,113 @@ import './TraitCards.css'
 //      reference), while vertical zigzag offset keeps every label/media
 //      readable.
 //
-// left/top are the FINAL slot center, as % of the deck container (which
-// has a fixed aspect-ratio so percentages stay proportionally correct at
-// any width). `rot` is each card's final resting angle, `stackRot` is its
-// angle while piled — tweak either directly to change the look.
+// left/top are the FINAL slot center, as % of the deck container. `rot` is
+// each card's final resting angle, `stackRot` is its angle while piled —
+// tweak either directly to change the look.
 //
-// Default content for the homepage's "Quality you can verify" instance.
-// Other pages reuse this same deck mechanic with their own `items`/`eyebrow`/
-// `heading`/`id` (see PartnerPage's "Four ways to work with us" section).
+// The deck spans the full viewport width (100vw) but cards are sized off
+// its height (see .trait-card's height: 65% in TraitCards.css), so on wide
+// screens a card is a much smaller fraction of the deck's width than of its
+// height. That's what lets left range much wider (roughly 15–85) than top
+// (roughly 37–63) without a rotated card's corner clipping into the
+// heading above or off the edge of the screen.
+//
+// Default content for the homepage's "Quality you can verify" instance —
+// the 6 products from Innovation's INNOVATION_PRODUCTS (src/data/
+// innovationProducts.js), same names, just reshaped into this deck's label +
+// media-placeholder format. Other pages reuse this same deck mechanic with
+// their own `items`/`eyebrow`/`heading`/`id` (see PartnerPage's "Four ways
+// to work with us" section).
 const HOME_TRAITS = [
   {
-    label: 'Pesticide Free',
+    label: 'Chickpea & Soybean Spaghetti / Fettuccine',
     bg: 'var(--color-sage)',
     fg: 'var(--color-forest)',
-    left: 5,
-    top: 70,
-    rot: -7,
-    stackRot: 4,
-    stackX: -14,
-    stackY: 10,
+    left: 17,
+    top: 62,
+    rot: -10,
+    stackRot: 5,
+    stackX: -13,
+    stackY: 9,
     ox: 10,
     oy: 6,
-    media: 'IMAGE: pesticide-free field / raw crop, macro',
+    media: 'IMAGE: chickpea & soybean spaghetti / fettuccine',
+    src: 'public/images/ChickpeaSoyabeanSpagetiProduct.png',
   },
   {
-    label: 'Stone Milled',
+    label: 'Green Dal & Edamame Spaghetti',
     bg: 'var(--color-terracotta)',
     fg: 'var(--color-cream)',
-    left: 22,
-    top: 31,
-    rot: -3,
-    stackRot: -6,
-    stackX: 10,
-    stackY: -12,
-    ox: 13,
+    left: 30,
+    top: 38,
+    rot: -6,
+    stackRot: -8,
+    stackX: 8,
+    stackY: -11,
+    ox: 12,
     oy: 8,
-    media: 'IMAGE: stone mill mid-grind, macro',
+    media: 'IMAGE: green dal & edamame spaghetti',
+    src: 'public/images/GreenDalEdamameSpaghetti.png',
   },
   {
-    label: 'No Additives',
+    label: 'High-Protein Pasta (seed-based)',
     bg: 'var(--color-amber)',
     fg: 'var(--color-forest)',
-    left: 50,
-    top: 70,
-    rot: 5,
-    stackRot: 2,
+    left: 42,
+    top: 62,
+    rot: -2,
+    stackRot: 7,
     stackX: -6,
-    stackY: 6,
+    stackY: 5,
     ox: 9,
     oy: 7,
-    media: 'IMAGE: clean-label ingredient flatlay',
+    media: 'IMAGE: high-protein pasta (seed-based)',
+    src: 'public/images/HighProteinPasta.png',
   },
   {
-    label: '100% Traceable',
+    label: 'Protein Whole Wheat Flour',
     bg: 'var(--color-forest)',
     fg: 'var(--color-cream)',
-    left: 73,
-    top: 30,
-    rot: 9,
+    left: 55,
+    top: 38,
+    rot: 2,
     stackRot: -4,
     stackX: 12,
-    stackY: 8,
+    stackY: 10,
     ox: 13,
     oy: 9,
-    media: 'IMAGE: batch traceability code, macro tag',
+    media: 'IMAGE: protein whole wheat flour',
+    src: 'public/images/WholeWheatFlourProtein.png',
   },
   {
-    label: 'Responsible Practices',
+    label: 'Protein Flour Concentrate',
     bg: 'var(--color-tan)',
     fg: 'var(--color-forest)',
-    left: 90,
-    top: 70,
-    rot: -6,
-    stackRot: 7,
+    left: 67,
+    top: 62,
+    rot: 6,
+    stackRot: 9,
     stackX: -10,
-    stackY: -8,
+    stackY: -6,
     ox: 11,
     oy: 6,
-    media: 'IMAGE: community / farmer partnership, documentary',
+    media: 'IMAGE: protein flour concentrate',
+    src: 'public/images/ProteinFloorConcentrate.png',
+  },
+  {
+    label: 'Instant Smoothies',
+    bg: 'var(--color-olive)',
+    fg: 'var(--color-cream)',
+    left: 80,
+    top: 38,
+    rot: 10,
+    stackRot: -7,
+    stackX: 7,
+    stackY: -8,
+    ox: 10,
+    oy: 8,
+    media: 'IMAGE: instant smoothies',
+    src: 'public/images/MilkshakeProtein.png',
   },
 ]
 
@@ -194,8 +223,8 @@ export default function TraitCards({
           >
             <div className="trait-card__spin" style={{ '--bg': t.bg, '--fg': t.fg }}>
               <span className="trait-card__label">{t.label}</span>
-              <div className="trait-card__media" role="img" aria-label={`Placeholder — ${t.media}`}>
-                <span className="trait-card__media-tag">[{t.media}]</span>
+              <div className="trait-card__media">
+                <img className="trait-card__media-img" src={t.src} alt={t.media.replace(/^IMAGE:\s*/i, '')} />
               </div>
             </div>
           </div>

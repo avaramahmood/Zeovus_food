@@ -13,10 +13,8 @@ export default function ManufacturingPage() {
         id="manufacturing"
         kicker="Where"
         line2="high volume"
-        line2Width={5.2}
         line3Lead="meets pristine"
         line3Word="quality"
-        line3Width={12.0}
       />
 
       <section className="process-section" ref={process.ref}>
@@ -36,8 +34,9 @@ export default function ManufacturingPage() {
           <blockquote className={`callout-quote reveal ${closing.isVisible ? 'is-visible' : ''}`}>
             <p className="callout-quote__text">
               <span className="callout-quote__mark" aria-hidden="true">&ldquo;</span>
-              Every batch that leaves our lines answers to the same standard, whether it&rsquo;s
-              ten kilos or ten thousand — because{' '}
+              Every batch that leaves our lines answers to the same standard — the{' '}
+              <span className="callout-quote__hl">ZQA</span> standard — whether it&rsquo;s
+              ten kilos or ten thousand, because{' '}
               <span className="callout-quote__hl">consistency at scale</span> isn&rsquo;t a
               promise we make, it&rsquo;s a system we built, so that{' '}
               <span className="callout-quote__hl">precision never gets diluted</span> by volume.

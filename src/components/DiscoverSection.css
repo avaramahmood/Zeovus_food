@@ -4,47 +4,50 @@
   height: 100svh;
   overflow: hidden;
   padding: clamp(6rem, 12vh, 10rem) clamp(1.5rem, 5vw, 5rem) clamp(3rem, 8vh, 6rem);
-  /* Warm orange gradient built from the brand orange (#EE6628) and its shades:
-     a lighter orange spotlight at top-center falling to a deeper burnt orange
-     at the edges, giving the globe a warm glow to sit against. */
-  background: #B2BD77;
+  /* No section colour of its own — the video IS the background. Ink only
+     shows in the moment before the first frame decodes. */
+  background: var(--color-ink);
 }
 
-/* ---- Globe: starts where the video circle used to sit (top-left arc),
-   glides to center as the section scrolls, overshooting to 100% bigger at
-   the midpoint before settling at 50% bigger (see DiscoverSection.jsx).
-   top/left/transform are driven by JS per-frame. */
-.discover__globe {
+/* ---- Media: full-bleed video behind everything, its currentTime scrubbed
+   by scroll position in DiscoverSection.jsx. Sits at z-index 0 so both
+   headlines (z-index 2) read on top of it. ---- */
+.discover__media {
   position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  width: clamp(320px, 42vw, 640px);
-  height: clamp(320px, 42vw, 640px);
-  transform: translate(-38%, -42%) scale(1);
-  will-change: transform, top, left;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
   opacity: 0;
   transition: opacity 0.4s var(--ease-out);
 }
 
-/* Globe is the first thing to react once the section is visible, and
-   fastest of the three reveals — headlines follow after it. */
-.discover.is-visible .discover__globe {
+/* The video is the first thing to react once the section is visible —
+   headlines follow after it. */
+.discover.is-visible .discover__media {
   opacity: 1;
 }
 
-/* ---- Headlines: letters slide up sequentially ---- */
+.discover__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---- Headlines ---- */
 .discover__headline {
   position: relative;
   z-index: 2;
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-style: italic;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  color: var(--color-cream); /* #E9D7BA */
-  text-shadow: 0 3px 24px rgba(90, 30, 6, 0.38);
+  font-weight: var(--weight-display);
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: var(--tracking-caps);
+  /* Brand moss — a darker green than the sage this started at. No
+     text-shadow: the type sits flat on the footage. */
+  color: var(--color-moss);
 }
 
 .discover__headline--top-left {
@@ -62,62 +65,15 @@
   text-align: right;
 }
 
-.rl-line {
+.discover__line {
   display: block;
-  overflow: hidden;
   white-space: nowrap;
-  padding-bottom: 0.08em;
-  /* The italic slant leans the last letter of each line past its normal
-     glyph box, so overflow:hidden (needed for the vertical slide-mask)
-     clips it without this. */
-  padding-right: 0.15em;
-  font-size: clamp(2.2rem, 7vw, 6.5rem);
+  font-size: clamp(2.4rem, 7.6vw, 7.1rem);
 }
 
-.rl-line--big {
-  font-size: clamp(3rem, 13vw, 12rem);
-}
-
-.rl-word {
-  display: inline-block;
-}
-
-.rl-word:not(:last-child) {
-  margin-right: 0.28em;
-}
-
-/* Scroll-linked, not time-based: --text-p (0→1) is written straight from
-   scroll position in DiscoverSection.jsx, only once the globe has landed.
-   Each letter claims a slice of that single range via --li, so they still
-   cascade — but they track the user's scroll directly instead of firing on
-   a timer. */
-.rl-letter {
-  display: inline-block;
-  transform: translateY(calc(115% * (1 - clamp(0, (var(--text-p, 0) - var(--li, 0) * 0.02) / 0.18, 1))));
-  will-change: transform;
-}
-
-/* ---- "Produce": slides in from off-screen right, claiming the tail end
-   (--text-p 0.65→1) of the same scroll range the headline letters use above
-   (which finish by ~0.6) — so scrolling further after the headline settles
-   is what brings "Produce" in, keeping the sequence globe → headline →
-   "Produce" without any of them overlapping.
-   It stays fully hidden regardless of --text-p until ".produce-visible" is
-   set (JS, once "Produce" itself has actually scrolled into view) — so it
-   can never play out off-screen, however slow SCROLL_RANGE_MULTIPLIER makes
-   the rest of the sequence. ---- */
 .discover__produce {
   display: inline-block;
-  font-size: clamp(2.2rem, 7vw, 6.5rem);
-  transform: translateX(22vw);
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.discover.produce-visible .discover__produce {
-  --produce-p: clamp(0, (var(--text-p, 0) - 0.65) / 0.35, 1);
-  transform: translateX(calc(22vw * (1 - var(--produce-p))));
-  opacity: var(--produce-p);
+  font-size: clamp(2.4rem, 7.6vw, 7.1rem);
 }
 
 @media (max-width: 720px) {
@@ -134,25 +90,16 @@
     margin-top: clamp(2rem, 8vh, 3.5rem);
   }
 
-  .discover__globe {
-    position: relative;
-    top: auto;
-    right: auto;
-    z-index: auto;
-    width: min(280px, 70vw);
-    margin: 2rem auto 0;
-    transform: none;
+  /* Stays a full-bleed backdrop rather than becoming a block in the stacked
+     flow — the headlines still sit on top of it, just in document order. */
+  .discover__media {
+    position: absolute;
+    inset: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rl-letter,
-  .discover__produce {
-    transform: none;
-    opacity: 1;
-  }
-
-  .discover__globe {
+  .discover__media {
     transition: none;
   }
 }
