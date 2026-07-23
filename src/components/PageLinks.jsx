@@ -18,10 +18,10 @@ const FRAME_PATH = '/Videos/hero-frames'
 // PartnerPage's PARTNERSHIP_TRAITS (see data/partnerOptions.js); all four
 // link through to that page.
 const PAGES = [
-  { key: 'private-label', label: 'Private Labelling', photo: '#b2bd77', src: 'public/images/PrivateLabelling.png', to: '/partner' },
-  { key: 'custom-formulation', label: 'Custom Formulation', photo: '#c35531', src: 'public/images/CustomFormulationLong.png', to: '/partner' },
-  { key: 'new-category', label: 'New Category Development', photo: '#f69520', src: 'public/images/NewCategoryLong.png', to: '/partner' },
-  { key: 'distribution', label: 'Distribution Partnerships', photo: '#2a3c22', src: 'public/images/DistributionPartnershipsLong.png', to: '/partner' },
+  { key: 'private-label', label: 'Private Labelling', photo: '#b2bd77', src: '/images/PrivateLabelling.png', to: '/partner' },
+  { key: 'custom-formulation', label: 'Custom Formulation', photo: '#c35531', src: '/images/CustomFormulationLong.png', to: '/partner' },
+  { key: 'new-category', label: 'New Category Development', photo: '#f69520', src: '/images/NewCategoryLong.png', to: '/partner' },
+  { key: 'distribution', label: 'Distribution Partnerships', photo: '#2a3c22', src: '/images/DistributionPartnershipsLong.png', to: '/partner' },
 ]
 
 const COUNT = PAGES.length

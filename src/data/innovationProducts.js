@@ -1,7 +1,7 @@
 // Ordered by global demand, strongest category first (per brief).
 export const INNOVATION_PRODUCTS = [
   {
-    src: 'public/images/ChickpeaSpaghettiProductAgain.png',
+    src: '/images/ChickpeaSpaghettiProductAgain.png',
     key: 'chickpea-soybean-spaghetti',
     name: 'Chickpea & Soybean Spaghetti / Fettuccine',
     hook: 'Same 7-minute cook. Three times the protein, in one of the fastest-growing pasta categories on the planet.',
@@ -10,7 +10,7 @@ export const INNOVATION_PRODUCTS = [
     tags: ['Gluten-free'],
   },
   {
-    src: 'public/images/GreenDalSpagethiagain.png',
+    src: '/images/GreenDalSpagethiagain.png',
     key: 'green-dal-edamame-spaghetti',
     name: 'Green Dal & Edamame Spaghetti',
     hook: 'The highest-protein noodle in our range, built in the same legume-pasta format buyers are stocking more of every year.',
@@ -19,7 +19,7 @@ export const INNOVATION_PRODUCTS = [
     tags: [],
   },
   {
-    src: 'public/images/HighProteinPastaAgain.png',
+    src: '/images/HighProteinPastaAgain.png',
     key: 'high-protein-pasta',
     name: 'High-Protein Pasta (seed-based)',
     hook: 'Pasta built from seeds, not refined flour — for the low-carb, clean-label shelf.',
@@ -28,7 +28,7 @@ export const INNOVATION_PRODUCTS = [
     tags: ['Gluten-free'],
   },
   {
-    src: 'public/images/ProteinWheatFlourAgain.png',
+    src: '/images/ProteinWheatFlourAgain.png',
     key: 'protein-whole-wheat-flour',
     name: 'Protein Whole Wheat Flour',
     hook: 'A wheat flour re-engineered for muscle, not just meals.',
@@ -37,7 +37,7 @@ export const INNOVATION_PRODUCTS = [
     tags: [],
   },
   {
-    src: 'public/images/ProteinFlourConcentrateAgain.png',
+    src: '/images/ProteinFlourConcentrateAgain.png',
     key: 'protein-flour-concentrate',
     name: 'Protein Flour Concentrate',
     hook: 'One scoop, any flour, no change in taste.',
@@ -46,7 +46,7 @@ export const INNOVATION_PRODUCTS = [
     tags: [],
   },
   {
-    src: 'public/images/InstantSmoothieAgain.png',
+    src: '/images/InstantSmoothieAgain.png',
     key: 'instant-smoothies',
     name: 'Instant Smoothies',
     hook: 'Just add milk/yogurt. No blender, no compromise.',

@@ -8,7 +8,7 @@ const VALUES = [
     title: 'Vision',
     tag: 'To be the world’s most trusted source of nature’s best food.',
     image: 'premium raw spices and grain fields, macro close-up',
-    src: 'public/images/Vision.png',
+    src: '/images/Vision.png',
     bg: '#f7dcdc',
     fg: '#2f6b63',
   },
@@ -16,7 +16,7 @@ const VALUES = [
     title: 'Mission',
     tag: 'Manufacturing and exporting FMCG-grade staples the world can rely on.',
     image: 'quality-assurance lab / sealing line',
-    src: 'public/images/Mission.png',
+    src: '/images/Mission.png',
     bg: '#f4ecd8',
     fg: '#3e4a1f',
   },
@@ -24,7 +24,7 @@ const VALUES = [
     title: 'Values',
     tag: 'Quality, trust, and innovation guide every decision we make.',
     image: 'food scientists trialing a new formulation',
-    src: 'public/images/Values.png',
+    src: '/images/Values.png',
     bg: 'var(--color-orange)',
     fg: 'var(--color-cream)',
     badge: 'Global-Ready',
@@ -108,7 +108,7 @@ export default function OurStoryPage() {
         <div className={`journey-split__media reveal reveal-delay-2 ${journey.isVisible ? 'is-visible' : ''}`}>
           <img
             className="journey-split__media-img"
-            src="public/images/StoryBoard.png"
+            src="/images/StoryBoard.png"
             alt="Our journey — sourcing to manufacturing"
           />
         </div>
