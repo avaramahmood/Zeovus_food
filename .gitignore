@@ -16,3 +16,6 @@ npm-debug.log*
 .DS_Store
 *.local
 .claude/*
+
+# Pre-WebP source images, kept locally as a fallback (see image-originals/)
+image-originals/

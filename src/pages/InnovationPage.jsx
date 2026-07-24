@@ -14,6 +14,7 @@ export default function InnovationPage() {
   return (
     <>
       <VideoHero
+        video="/Videos/innovation.mp4"
         id="innovation"
         kicker="Powering"
         line2="innovation through"

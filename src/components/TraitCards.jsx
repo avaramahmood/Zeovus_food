@@ -44,7 +44,7 @@ const HOME_TRAITS = [
     ox: 10,
     oy: 6,
     media: 'IMAGE: chickpea & soybean spaghetti / fettuccine',
-    src: '/images/ChickpeaSoyabeanSpagetiProduct.png',
+    src: '/images/ChickpeaSoyabeanSpagetiProduct.webp',
   },
   {
     label: 'Green Dal & Edamame Spaghetti',
@@ -59,7 +59,7 @@ const HOME_TRAITS = [
     ox: 12,
     oy: 8,
     media: 'IMAGE: green dal & edamame spaghetti',
-    src: '/images/GreenDalEdamameSpaghetti.png',
+    src: '/images/GreenDalEdamameSpaghetti.webp',
   },
   {
     label: 'High-Protein Pasta (seed-based)',
@@ -74,7 +74,7 @@ const HOME_TRAITS = [
     ox: 9,
     oy: 7,
     media: 'IMAGE: high-protein pasta (seed-based)',
-    src: '/images/HighProteinPasta.png',
+    src: '/images/HighProteinPasta.webp',
   },
   {
     label: 'Protein Whole Wheat Flour',
@@ -89,7 +89,7 @@ const HOME_TRAITS = [
     ox: 13,
     oy: 9,
     media: 'IMAGE: protein whole wheat flour',
-    src: '/images/WholeWheatFlourProtein.png',
+    src: '/images/WholeWheatFlourProtein.webp',
   },
   {
     label: 'Protein Flour Concentrate',
@@ -104,7 +104,7 @@ const HOME_TRAITS = [
     ox: 11,
     oy: 6,
     media: 'IMAGE: protein flour concentrate',
-    src: '/images/ProteinFloorConcentrate.png',
+    src: '/images/ProteinFloorConcentrate.webp',
   },
   {
     label: 'Instant Smoothies',
@@ -119,7 +119,7 @@ const HOME_TRAITS = [
     ox: 10,
     oy: 8,
     media: 'IMAGE: instant smoothies',
-    src: '/images/MilkshakeProtein.png',
+    src: '/images/MilkshakeProtein.webp',
   },
 ]
 

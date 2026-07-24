@@ -19,6 +19,7 @@ export default function PartnerPage() {
   return (
     <>
       <VideoHero
+        video="/Videos/partnerwithus.mp4"
         id="partner"
         kicker="We build"
         line2="what"

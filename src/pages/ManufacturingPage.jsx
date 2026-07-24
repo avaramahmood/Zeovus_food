@@ -10,6 +10,7 @@ export default function ManufacturingPage() {
   return (
     <>
       <VideoHero
+        video="/Videos/manufacturing.mp4"
         id="manufacturing"
         kicker="Where"
         line2="high volume"

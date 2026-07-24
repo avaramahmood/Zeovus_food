@@ -10,8 +10,8 @@ const CATEGORIES = [
   {
     key: 'staples',
     name: 'Staples & Dry Groceries',
-    src: '/images/StapleandDryGroceries.png',
-    packshotSrc: '/images/staplesub.png',
+    src: '/images/StapleandDryGroceries.webp',
+    packshotSrc: '/images/staplesub.webp',
     tagline: 'Rice, flours & pantry essentials, done right.',
     photo: '#6b4a2a',
     bg: '#6b4a2a',
@@ -20,8 +20,8 @@ const CATEGORIES = [
   {
     key: 'spices',
     name: 'Spices & Seasonings',
-    src: '/images/SpicesAndSeasoning.png',
-    packshotSrc: '/images/spicessub.png',
+    src: '/images/SpicesAndSeasoning.webp',
+    packshotSrc: '/images/spicessub.webp',
     tagline: 'Guntur chillies, aged spice, blended for depth.',
     photo: '#8f2d13',
     bg: '#8f2d13',
@@ -30,8 +30,8 @@ const CATEGORIES = [
   {
     key: 'instant',
     name: 'Ready-to-Eat & Instant Foods',
-    src: '/images/readytoeat.png',
-    packshotSrc: '/images/ChickpeaSoyabeanSpagetiProduct.png',
+    src: '/images/readytoeat.webp',
+    packshotSrc: '/images/ChickpeaSoyabeanSpagetiProduct.webp',
     tagline: 'Restaurant flavour, ready in minutes.',
     photo: '#c4400d',
     bg: '#c4400d',
@@ -40,8 +40,8 @@ const CATEGORIES = [
   {
     key: 'condiments',
     name: 'Condiments & Sauces',
-    src: '/images/Condiments&Sauces.png',
-    packshotSrc: '/images/Sauceessub.png',
+    src: '/images/Condiments&Sauces.webp',
+    packshotSrc: '/images/Sauceessub.webp',
     tagline: 'The finishing touch for every plate.',
     photo: '#7d6a0f',
     bg: '#7d6a0f',
@@ -50,7 +50,7 @@ const CATEGORIES = [
   {
     key: 'snacking',
     name: 'Healthy Snacking',
-    src: '/images/HealthySnacking.png',
+    src: '/images/HealthySnacking.webp',
     packshotSrc: '/images/frozensub.jpg',
     tagline: 'Guilt-free bites, full of flavour.',
     photo: '#3f5c1c',
@@ -60,8 +60,8 @@ const CATEGORIES = [
   {
     key: 'beverages',
     name: 'Beverages & Drinks',
-    src: '/images/Beverages&juices-clean.png',
-    packshotSrc: '/images/Juicesub.png',
+    src: '/images/Beverages&juices-clean.webp',
+    packshotSrc: '/images/Juicesub.webp',
     tagline: 'Brews, blends & refreshers worth pouring.',
     photo: '#1d5566',
     bg: '#1d5566',

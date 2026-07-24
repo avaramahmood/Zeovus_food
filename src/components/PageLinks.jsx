@@ -1,16 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { useFrameSequence } from '../hooks/useFrameSequence'
 import './PageLinks.css'
-
-// Placeholder: reuses the Hero's own frame sequence until this section gets
-// its own footage. Note this is a SECOND, independent playback of those 297
-// frames — same hook, its own Image array and rAF loop — so the files are
-// HTTP-cached but the decode/memory cost is paid twice. Worth pointing at
-// dedicated (and ideally shorter) frames once they exist.
-const FRAME_COUNT = 297
-const FRAME_FPS = 10
-const FRAME_PATH = '/Videos/hero-frames'
 
 // `photo` tints each card's background-image placeholder until real
 // photography lands — one tone per card, drawn from the brand palette so the
@@ -18,10 +8,10 @@ const FRAME_PATH = '/Videos/hero-frames'
 // PartnerPage's PARTNERSHIP_TRAITS (see data/partnerOptions.js); all four
 // link through to that page.
 const PAGES = [
-  { key: 'private-label', label: 'Private Labelling', photo: '#b2bd77', src: '/images/PrivateLabelling.png', to: '/partner' },
-  { key: 'custom-formulation', label: 'Custom Formulation', photo: '#c35531', src: '/images/CustomFormulationLong.png', to: '/partner' },
-  { key: 'new-category', label: 'New Category Development', photo: '#f69520', src: '/images/NewCategoryLong.png', to: '/partner' },
-  { key: 'distribution', label: 'Distribution Partnerships', photo: '#2a3c22', src: '/images/DistributionPartnershipsLong.png', to: '/partner' },
+  { key: 'private-label', label: 'Private Labelling', photo: '#b2bd77', src: '/images/PrivateLabelling.webp', to: '/partner' },
+  { key: 'custom-formulation', label: 'Custom Formulation', photo: '#c35531', src: '/images/CustomFormulationLong.webp', to: '/partner' },
+  { key: 'new-category', label: 'New Category Development', photo: '#f69520', src: '/images/NewCategoryLong.webp', to: '/partner' },
+  { key: 'distribution', label: 'Distribution Partnerships', photo: '#2a3c22', src: '/images/DistributionPartnershipsLong.webp', to: '/partner' },
 ]
 
 const COUNT = PAGES.length
@@ -32,11 +22,6 @@ const REVEAL_SPAN = 0.8
 
 export default function PageLinks() {
   const sectionRef = useRef(null)
-  const { canvasRef, isLoaded } = useFrameSequence({
-    frameCount: FRAME_COUNT,
-    framePath: FRAME_PATH,
-    fps: FRAME_FPS,
-  })
 
   // Same pattern as the other scroll-driven sections: JS only publishes --p
   // (here 0 → COUNT), and CSS derives each card's own 0→1 progress from it
@@ -78,9 +63,6 @@ export default function PageLinks() {
   return (
     <section id="explore" className="pages" ref={sectionRef} style={{ '--count': COUNT }}>
       <div className="pages__stage">
-        <canvas ref={canvasRef} className={`pages__video ${isLoaded ? 'is-loaded' : ''}`} aria-hidden="true" />
-        <div className="pages__scrim" />
-
         <div className="pages__inner">
           <p className="pages__eyebrow">Partner With Us</p>
 

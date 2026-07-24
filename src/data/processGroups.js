@@ -8,7 +8,7 @@ export const PROCESS_GROUPS = [
     label: 'Sourcing',
     items: [
       {
-        src: '/images/Sourcing.png',
+        src: '/images/Sourcing.webp',
         key: 'sourcing-audits',
         hook: 'Sourcing & Origin Audits',
         body: 'We audit the source before we audit the product. Suppliers are vetted for authenticity, ethics, and consistency before a single batch is bought.',
@@ -20,25 +20,25 @@ export const PROCESS_GROUPS = [
     label: 'Processing',
     items: [
       {
-        src: '/images/StoneMilling.png',
+        src: '/images/StoneMilling.webp',
         key: 'stone-milling',
         hook: 'Stone Milling & Cold-Grind',
         body: 'Traditional stone milling and cold-grind processing preserve nutrients and flavour that high-heat processing destroys.',
       },
       {
-        src: '/images/FreezeDrying.png',
+        src: '/images/FreezeDrying.webp',
         key: 'freeze-drying',
         hook: 'Freeze-Drying',
         body: 'We freeze-dry fruit, functional ingredients, and instant formats to lock in nutrition and flavour without a single preservative — one of the fastest-growing preservation technologies in food manufacturing today.',
       },
       {
-        src: '/images/Cryogenic.png',
+        src: '/images/Cryogenic.webp',
         key: 'iqf',
         hook: 'IQF & Cryogenic Freezing',
         body: "Individually quick frozen at cryogenic temperatures, locking in texture and nutrition the moment it's harvested or prepared.",
       },
       {
-        src: '/images/Retort.png',
+        src: '/images/Retort.webp',
         key: 'retort',
         hook: 'Retort & Shelf-Stable Processing',
         body: 'Ready-to-eat curries, rice, and combos processed for ambient shelf life — no refrigeration, no compromise.',
@@ -50,19 +50,19 @@ export const PROCESS_GROUPS = [
     label: 'Quality',
     items: [
       {
-        src: '/images/PackaginAssurance.png',
+        src: '/images/PackaginAssurance.webp',
         key: 'packaging-qa',
         hook: 'Packaging & Quality Assurance',
         body: 'Every product earns the ZQA seal only after our 12-step quality architecture and 825 verified testing parameters.',
       },
       {
-        src: '/images/BatchTracability.png',
+        src: '/images/BatchTracability.webp',
         key: 'traceability',
         hook: 'Batch-Level Traceability',
         body: 'Every batch is tracked from source to shipment — the lot-level visibility global retailers and distributors now expect as standard, not a bonus.',
       },
       {
-        src: '/images/Allergen.png',
+        src: '/images/Allergen.webp',
         key: 'allergen-control',
         hook: 'Allergen-Controlled Production',
         body: 'Dedicated lines and protocols for gluten-free and allergen-sensitive formats, so a claim on the label is a guarantee on the line.',
@@ -74,13 +74,13 @@ export const PROCESS_GROUPS = [
     label: 'Export',
     items: [
       {
-        src: '/images/FlexibleCapacity.png',
+        src: '/images/FlexibleCapacity.webp',
         key: 'flexible-capacity',
         hook: 'Flexible Capacity',
         body: 'A trial order can become a retail contract without renegotiating the timeline — our lines are built to flex with demand, not against it.',
       },
       {
-        src: '/images/Logistics.png',
+        src: '/images/Logistics.webp',
         key: 'export-logistics',
         hook: 'Export & Logistics',
         body: 'Full export documentation, CIF/FOB terms, and logistics built for international retail — not an afterthought.',

@@ -11,34 +11,9 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-}
-
-/* ---- Background video (canvas-rendered frame sequence, same as Hero) ---- */
-.pages__video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0;
-  transition: opacity 900ms var(--ease-out);
-}
-
-.pages__video.is-loaded {
-  opacity: 1;
-}
-
-/* Darkens the footage enough for cream type to hold up over any frame. */
-.pages__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(10, 14, 6, 0.78) 0%,
-    rgba(10, 14, 6, 0.5) 45%,
-    rgba(10, 14, 6, 0.85) 100%
-  );
+  /* Flat brand-ink backdrop — cream type and the card borders read cleanly
+     against it without needing a scrim. */
+  background: var(--color-ink);
 }
 
 /* ---- Layout: eyebrow above a row of tall portrait cards ---- */
